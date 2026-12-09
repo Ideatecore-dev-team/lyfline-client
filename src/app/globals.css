@@ -71,22 +71,17 @@ body {
   overflow-x: hidden;
 }
 
-/* Custom scrollbar */
+/* Hidden scrollbar; scrolling still works */
+html, body, * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
 ::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #ECF1F8;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #3F71B7/30;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #3F71B7/50;
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
 }
 
 /* Rich text editor content formatting */

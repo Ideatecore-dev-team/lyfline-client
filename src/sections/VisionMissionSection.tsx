@@ -72,9 +72,9 @@ export const VisionMissionSection: React.FC = () => {
         >
           <p className="text-center text-black text-base font-normal font-poppins max-w-4xl leading-relaxed">
             {lang === "en" ? (
-              "Our Mission is to become the leading and most trusted medical facilitator and concierge service provider in Indonesia that brings ease and convenience to medical travel."
+              "Our Vision is to become the leading and most trusted medical facilitator and concierge service provider in Indonesia that brings ease and convenience to medical travel."
             ) : (
-              "Misi Kami adalah menjadi perusahaan fasilitator medis dan layanan concierge terdepan dan paling terpercaya di Indonesia yang memberikan kemudahan dan kenyamanan dalam perjalanan medis."
+              "Visi Kami adalah menjadi perusahaan fasilitator medis dan layanan concierge terdepan dan paling terpercaya di Indonesia yang memberikan kemudahan dan kenyamanan dalam perjalanan medis."
             )}
           </p>
         </motion.div>

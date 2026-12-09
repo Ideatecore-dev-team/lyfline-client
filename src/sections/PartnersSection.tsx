@@ -54,16 +54,16 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ isHomePage = f
   ];
 
   const logos = [
-    { src: "/Partners/1.webp" },
-    { src: "/Partners/2.webp" },
-    { src: "/Partners/3.webp" },
-    { src: "/Partners/4.webp" },
-    { src: "/Partners/5.webp" },
-    { src: "/Partners/6.webp" },
-    { src: "/Partners/7.webp" },
-    { src: "/Partners/8.webp" },
-    { src: "/Partners/9.webp" },
-    { src: "/Partners/10.webp" }
+    { src: "/Partners/1.webp", name: "Siloam Hospitals" },
+    { src: "/Partners/2.webp", name: "Mayapada Hospital" },
+    { src: "/Partners/3.webp", name: "Mitra Keluarga" },
+    { src: "/Partners/4.webp", name: "Gleneagles Hospital Singapore" },
+    { src: "/Partners/5.webp", name: "Mount Elizabeth" },
+    { src: "/Partners/6.webp", name: "Sunway Medical Centre" },
+    { src: "/Partners/7.webp", name: "Island Hospital" },
+    { src: "/Partners/8.webp", name: "Gleneagles Kuala Lumpur" },
+    { src: "/Partners/9.webp", name: "Penang Adventist Hospital" },
+    { src: "/Partners/10.webp", name: "ICON Cancer Centre" }
   ];
 
   return (
@@ -126,19 +126,24 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ isHomePage = f
             {logos.map((logo, idx) => (
               <motion.div
                 key={idx}
-                className="w-full h-24 relative bg-white rounded-xl outline-2 -outline-offset-2 outline-stone-50 flex flex-col justify-center items-center shadow-xs transition-all duration-300 hover:shadow-md hover:border-gray-300 group overflow-hidden"
+                className="w-full flex flex-col justify-start items-center gap-2"
                 initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.34, 1.56, 0.64, 1] }}
                 viewport={{ once: true, margin: "-40px" }}
               >
-                <Image
-                  src={logo.src}
-                  alt="Partner Logo"
-                  fill
-                  className="object-contain p-4 transition-transform duration-300 group-hover:scale-105"
-                  sizes="(max-width: 768px) 50vw, (max-width: 1200px) 30vw, 20vw"
-                />
+                <div className="w-full h-24 relative bg-white rounded-xl outline-2 -outline-offset-2 outline-stone-50 flex flex-col justify-center items-center shadow-xs transition-all duration-300 hover:shadow-md hover:border-gray-300 group overflow-hidden">
+                  <Image
+                    src={logo.src}
+                    alt={logo.name}
+                    fill
+                    className="object-contain p-4 transition-transform duration-300 group-hover:scale-105"
+                    sizes="(max-width: 768px) 50vw, (max-width: 1200px) 30vw, 20vw"
+                  />
+                </div>
+                <p className="self-stretch text-center text-black text-sm font-medium font-poppins">
+                  {logo.name}
+                </p>
               </motion.div>
             ))}
           </div>

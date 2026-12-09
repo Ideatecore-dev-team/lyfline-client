@@ -33,6 +33,7 @@ export interface AboutUsSectionProps {
 
 export const AboutUsSection: React.FC<AboutUsSectionProps> = ({ showButton = true, isAboutPage = false }) => {
   const { lang } = useLanguage();
+  const HeadingTag = isAboutPage ? "h1" : "h2";
 
   return (
     <section id="about-us" className="w-full bg-transparent flex justify-center">
@@ -75,9 +76,9 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({ showButton = tru
                   <div className="text-primary/50 text-sm font-normal font-poppins tracking-wider">
                     {lang === "en" ? "WHO WE ARE" : "SIAPA KAMI"}
                   </div>
-                  <h2 className="text-primary text-3xl font-medium font-poppins leading-tight">
+                  <HeadingTag className="text-primary text-3xl font-medium font-poppins leading-tight">
                     {lang === "en" ? "Healthcare Beyond Borders" : "Perawatan Kesehatan Lintas Batas"}
-                  </h2>
+                  </HeadingTag>
                 </div>
 
                 <div className="text-black text-base font-normal font-poppins leading-relaxed space-y-4 text-justify">
