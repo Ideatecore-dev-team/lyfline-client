@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { LEGACY_REDIRECTS } from "./src/data/legacyRedirects";
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -24,6 +25,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     const staticRedirects = [
+      // Must stay first: the generic /id/:path* rule below would otherwise add a second hop.
+      ...LEGACY_REDIRECTS.map(([source, destination]) => ({ source, destination, permanent: true })),
+      { source: "/portfolio/:slug*", destination: "/partners", permanent: true },
+      { source: "/id/portfolio/:slug*", destination: "/partners", permanent: true },
       {
         source: "/id",
         destination: "/",
@@ -37,6 +42,36 @@ const nextConfig: NextConfig = {
       {
         source: "/about-us",
         destination: "/about",
+        permanent: true,
+      },
+      {
+        source: "/services",
+        has: [{ type: "query", key: "service", value: "1" }],
+        destination: "/services/medical-concierge",
+        permanent: true,
+      },
+      {
+        source: "/services",
+        has: [{ type: "query", key: "service", value: "2" }],
+        destination: "/services/medical-tourism",
+        permanent: true,
+      },
+      {
+        source: "/services",
+        has: [{ type: "query", key: "service", value: "3" }],
+        destination: "/services/medical-check-up",
+        permanent: true,
+      },
+      {
+        source: "/services",
+        has: [{ type: "query", key: "service", value: "4" }],
+        destination: "/services/homecare",
+        permanent: true,
+      },
+      {
+        source: "/services",
+        has: [{ type: "query", key: "service", value: "5" }],
+        destination: "/services/medical-evacuation",
         permanent: true,
       },
       {
