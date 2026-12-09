@@ -4,3 +4,7 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_placeholder
 NEXT_PUBLIC_SITE_URL=https://lyfline.id
 # Isi ini HANYA untuk lokal dev jika ingin test redirect dari domain lama
 # REDIRECT_FROM_HOST=dev.lyfline.id
+
+# Secret untuk POST /api/revalidate (webhook Supabase). Isi string acak panjang.
+REVALIDATE_SECRET=
+

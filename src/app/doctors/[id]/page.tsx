@@ -9,7 +9,11 @@ import { mapDbDoctorToDoctor, resolveDoctorByIdOrSlug, getDoctorSlugMap } from "
 import { getPartnerSlugMap } from "@/app/api/partners/route";
 import { slugify } from "@/lib/utils";
 
-export const revalidate = 86400;
+export const revalidate = 14400;
+
+export function generateStaticParams() {
+  return [];
+}
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -43,21 +47,20 @@ export async function generateMetadata(
   const doctor = await getDoctorData(id);
 
   if (!doctor) {
-    return {
-      title: "Doctor Not Found | Lyfline",
-    };
+    return { title: "Doctor Not Found", robots: { index: false, follow: false } };
   }
 
   const images = doctor.imageUrl ? [{ url: doctor.imageUrl }] : [];
+  const plain = (doctor.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const description = plain || `Meet ${doctor.name}, ${doctor.title || "specialist"} at ${doctor.hospital || "LYFLINE Network"}.`;
+  const title = doctor.title ? `${doctor.name} - ${doctor.title}` : doctor.name;
 
   return {
-    title: `${doctor.name} - ${doctor.title} | Lyfline`,
-    description: doctor.description || `Meet ${doctor.name}, specialist at ${doctor.hospital || "Lyfline Network"}.`,
-    openGraph: {
-      title: `${doctor.name} - ${doctor.title}`,
-      description: doctor.description || `Meet ${doctor.name}, specialist at ${doctor.hospital || "Lyfline Network"}.`,
-      images,
-    },
+    title,
+    description,
+    alternates: { canonical: `/doctors/${doctor.slug}` },
+    openGraph: { title: `${title} | LYFLINE`, description, type: "profile", images },
+    twitter: { card: "summary_large_image", title: `${title} | LYFLINE`, description },
   };
 }
 
@@ -72,6 +75,22 @@ export default async function DoctorDetailPage({ params }: PageProps) {
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <NavBar />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Physician",
+            name: doctor.name,
+            jobTitle: doctor.title,
+            medicalSpecialty: doctor.specialty,
+            image: doctor.imageUrl,
+            knowsLanguage: doctor.language,
+            url: `${process.env.NEXT_PUBLIC_SITE_URL || "https://lyfline.id"}/doctors/${doctor.slug}`,
+            ...(doctor.hospital && { worksFor: { "@type": "Hospital", name: doctor.hospital } }),
+          }),
+        }}
+      />
       <DoctorClient doctor={doctor} />
       <Footer />
     </div>

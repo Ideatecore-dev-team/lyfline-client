@@ -101,6 +101,10 @@ let doctorSlugCache: Promise<Map<string, string>> | null = null;
 let lastDoctorCacheTime = 0;
 const CACHE_TTL = 60 * 1000;
 
+export function clearDoctorSlugCache() {
+  doctorSlugCache = null;
+}
+
 export function getDoctorSlugMap(): Promise<Map<string, string>> {
   const now = Date.now();
   if (!doctorSlugCache || now - lastDoctorCacheTime > CACHE_TTL) {

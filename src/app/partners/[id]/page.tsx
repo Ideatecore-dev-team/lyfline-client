@@ -7,7 +7,11 @@ import PartnerClient from "./PartnerClient";
 import { mapDbPartnerToPartner, resolvePartnerByIdOrSlug, getPartnerSlugMap } from "@/app/api/partners/route";
 import { slugify } from "@/lib/utils";
 
-export const revalidate = 86400;
+export const revalidate = 14400;
+
+export function generateStaticParams() {
+  return [];
+}
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -33,9 +37,7 @@ export async function generateMetadata(
   const partner = await getPartnerData(id);
 
   if (!partner) {
-    return {
-      title: "Partner Not Found | Lyfline",
-    };
+    return { title: "Partner Not Found", robots: { index: false, follow: false } };
   }
 
   const images = partner.images && partner.images.length > 0
@@ -43,10 +45,11 @@ export async function generateMetadata(
     : [];
 
   return {
-    title: `${partner.name} | Lyfline`,
+    title: partner.name,
     description: partner.description || `Learn more about ${partner.name} healthcare services.`,
+    alternates: { canonical: `/partners/${partner.slug}` },
     openGraph: {
-      title: partner.name,
+      title: `${partner.name} | LYFLINE`,
       description: partner.description || `Learn more about ${partner.name} healthcare services.`,
       images,
     },
@@ -64,6 +67,22 @@ export default async function PartnerDetailPage({ params }: PageProps) {
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <NavBar />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Hospital",
+            name: partner.name,
+            description: partner.description,
+            image: partner.logoUrl || partner.images?.[0],
+            telephone: partner.phone || undefined,
+            email: partner.email || undefined,
+            address: partner.address,
+            url: `${process.env.NEXT_PUBLIC_SITE_URL || "https://lyfline.id"}/partners/${partner.slug}`,
+          }),
+        }}
+      />
       <PartnerClient partner={partner} />
       <Footer />
     </div>

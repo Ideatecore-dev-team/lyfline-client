@@ -40,6 +40,10 @@ let partnerSlugCache: Promise<Map<string, string>> | null = null;
 let lastPartnerCacheTime = 0;
 const CACHE_TTL = 60 * 1000;
 
+export function clearPartnerSlugCache() {
+  partnerSlugCache = null;
+}
+
 export function getPartnerSlugMap(): Promise<Map<string, string>> {
   const now = Date.now();
   if (!partnerSlugCache || now - lastPartnerCacheTime > CACHE_TTL) {

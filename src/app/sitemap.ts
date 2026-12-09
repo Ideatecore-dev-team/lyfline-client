@@ -3,10 +3,14 @@ import { supabase } from "@/lib/supabase";
 import { slugify } from "@/lib/utils";
 import { getArticleSlugMap } from "@/app/api/articles/route";
 import { getPartnerSlugMap } from "@/app/api/partners/route";
+import { getDoctorSlugMap } from "@/app/api/doctors/route";
+import { SERVICES } from "@/data/mockData";
+
+export const revalidate = 14400;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://lyfline.id";
-  const staticRoutes = ["", "/about", "/services", "/doctors", "/partners", "/articles"];
+  const staticRoutes = ["", "/about", "/services", "/doctors", "/partners", "/articles", "/faq"];
   
   const routes: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${baseUrl}${route}`,
@@ -14,6 +18,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "weekly",
     priority: route === "" ? 1.0 : 0.8,
   }));
+
+  SERVICES.forEach((service) =>
+    routes.push({ url: `${baseUrl}/services/${service.slug}`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 })
+  );
 
   try {
     const { data: articles } = await supabase
@@ -34,19 +42,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       });
     }
 
-    const { data: partners } = await supabase.from("partners").select("id, hospital_name, updated_at");
     const partnerSlugMap = await getPartnerSlugMap();
-    if (partners) {
-      partners.forEach((partner) => {
-        const slug = partnerSlugMap.get(partner.id) || slugify(partner.hospital_name);
-        routes.push({
-          url: `${baseUrl}/partners/${slug}`,
-          lastModified: partner.updated_at ? new Date(partner.updated_at) : new Date(),
-          changeFrequency: "monthly",
-          priority: 0.6,
-        });
-      });
-    }
+    partnerSlugMap.forEach((slug) =>
+      routes.push({ url: `${baseUrl}/partners/${slug}`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 })
+    );
+
+    const doctorSlugMap = await getDoctorSlugMap();
+    doctorSlugMap.forEach((slug) =>
+      routes.push({ url: `${baseUrl}/doctors/${slug}`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 })
+    );
   } catch (error) {
     console.error("Error generating sitemap:", error);
   }
