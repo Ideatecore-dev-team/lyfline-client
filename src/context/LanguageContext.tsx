@@ -22,6 +22,7 @@ const translations: Record<Language, Record<string, string>> = {
     "nav.doctors": "Doctors",
     "nav.partners": "Partners",
     "nav.articles": "Articles",
+    "nav.faq": "FAQ",
     "nav.appointment": "Appointment",
     "nav.select_language": "Select Language",
 
@@ -67,6 +68,7 @@ const translations: Record<Language, Record<string, string>> = {
     "nav.doctors": "Dokter",
     "nav.partners": "Mitra",
     "nav.articles": "Artikel",
+    "nav.faq": "FAQ",
     "nav.appointment": "Janji Temu",
     "nav.select_language": "Pilih Bahasa",
 
@@ -107,7 +109,7 @@ const translations: Record<Language, Record<string, string>> = {
 };
 
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [lang, setLangState] = useState<Language>("en");
+  const [lang, setLangState] = useState<Language>("id");
 
   useEffect(() => {
     if (typeof window !== "undefined") {

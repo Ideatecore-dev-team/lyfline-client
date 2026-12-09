@@ -61,15 +61,15 @@ export async function generateMetadata(
 
   if (!article) {
     return {
-      title: "Article Not Found | Lyfline",
+      title: "Article Not Found",
     };
   }
 
   return {
-    title: `${article.title} | Lyfline`,
+    title: article.title,
     description: article.intro?.[0] || article.title,
     openGraph: {
-      title: article.title,
+      title: `${article.title} | LYFLINE`,
       description: article.intro?.[0] || article.title,
       images: article.imageUrl ? [{ url: article.imageUrl }] : [],
     },
