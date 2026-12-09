@@ -1,5 +1,6 @@
 export interface MedicalService {
   id: string;
+  slug: string;
   title: string;
   description: string;
   iconName: string;
@@ -16,6 +17,7 @@ export interface MedicalService {
 export const SERVICES: MedicalService[] = [
   {
     id: "1",
+    slug: "medical-concierge",
     title: "Medical Concierge",
     title_id: "Layanan Concierge Medis",
     description: "A personal assistant dedicated to managing all your medical travel needs.",
@@ -42,6 +44,7 @@ export const SERVICES: MedicalService[] = [
   },
   {
     id: "2",
+    slug: "medical-tourism",
     title: "Medical Tourism",
     title_id: "Wisata Medis",
     description: "Access to international standard healthcare facilities, with over 120+ trusted hospitals and clinics across 9 countries, including Indonesia, Singapore, Malaysia, Thailand, China, Japan, South Korea, India, and Taiwan.",
@@ -60,10 +63,11 @@ export const SERVICES: MedicalService[] = [
   },
   {
     id: "3",
-    title: "Customized Medical Check-Up (MCU) for Individuals & Corporates",
-    title_id: "Customized Medical Check-Up (MCU) untuk Individu & Korporat",
-    description: "Fast and secure emergency medical transport to preferred healthcare facilities equipped with adequate life-support.",
-    description_id: "Layanan transportasi medis darurat yang cepat dan aman ke fasilitas kesehatan pilihan yang dilengkapi dengan peralatan penunjang hidup yang memadai.",
+    slug: "medical-check-up",
+    title: "Customized Medical Check-Up (MCU) - Individual & Corporate",
+    title_id: "Medical Check-Up (MCU) Khusus - Individu & Korporat",
+    description: "We offer customized health screening packages tailored to your personal healthcare needs and/ or corporate budget.",
+    description_id: "Kami menyediakan paket pemeriksaan kesehatan yang disesuaikan dengan kebutuhan kesehatan pribadi Anda dan/atau anggaran perusahaan.",
     iconName: "Checkup",
     bullets: [
       "Initial health risk assessment through pre-MCU consultation sessions",
@@ -80,6 +84,7 @@ export const SERVICES: MedicalService[] = [
   },
   {
     id: "4",
+    slug: "homecare",
     title: "Homecare Services",
     title_id: "Layanan Perawatan di Rumah (Homecare)",
     description: "Enjoy hospital-standard medical care and recovery directly from the comfort and privacy of your own home.",
@@ -102,6 +107,7 @@ export const SERVICES: MedicalService[] = [
   },
   {
     id: "5",
+    slug: "medical-evacuation",
     title: "Emergency Medical Evacuation",
     title_id: "Evakuasi Medis Darurat",
     description: "A fast, reliable and secure emergency transport to preferred healthcare facilities equipped with adequate life-support.",
