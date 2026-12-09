@@ -8,6 +8,7 @@ import { Button } from "@/components/Button";
 import { useLanguage } from "@/context/LanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { WHATSAPP_HREF } from "@/lib/constants";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 export const NavBar: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -21,6 +22,7 @@ export const NavBar: React.FC = () => {
     { label: t("nav.doctors"), href: "/doctors" },
     { label: t("nav.partners"), href: "/partners" },
     { label: t("nav.articles"), href: "/articles" },
+    { label: t("nav.faq"), href: "/faq" },
   ];
 
   return (
@@ -75,7 +77,7 @@ export const NavBar: React.FC = () => {
 
         {/* DESKTOP CTA (matching Figma styles via Button component) */}
         <div className="hidden lg:flex items-center">
-          <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+          <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick("navbar_desktop", "appointment")}>
             <Button
               variant="primary"
               text={t("nav.appointment")}
@@ -203,7 +205,10 @@ export const NavBar: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={() => {
+                    trackWhatsAppClick("navbar_mobile", "appointment");
+                    setIsMobileMenuOpen(false);
+                  }}
                 >
                   <Button
                     variant="primary"

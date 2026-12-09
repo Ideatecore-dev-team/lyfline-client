@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/Button";
 import { useLanguage } from "@/context/LanguageContext";
 import { WHATSAPP_HREF } from "@/lib/constants";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 export const FloatingToolbar: React.FC = () => {
   const { lang } = useLanguage();
@@ -13,7 +14,7 @@ export const FloatingToolbar: React.FC = () => {
     <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-[#071318]/95 backdrop-blur-md px-1.5 py-1.5 min-[630px]:px-2 min-[630px]:py-2 rounded-full border border-white/10 flex items-center gap-1.5 min-[630px]:gap-3 shadow-2xl scale-90 md:scale-100 transition-all duration-300">
 
       {/* Book an Appointment Button */}
-      <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+      <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick("floating_toolbar", "appointment")}>
         <Button
           variant="primary"
           text={
@@ -56,7 +57,7 @@ export const FloatingToolbar: React.FC = () => {
       </Link>
 
       {/* Contact Us Button */}
-      <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+      <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick("floating_toolbar", "contact_us")}>
         <Button
           variant="ghost-white"
           text={

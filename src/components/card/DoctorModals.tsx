@@ -9,6 +9,7 @@ import { Badge } from "@/components/Badge";
 import { type Doctor } from "@/data/doctorsData";
 import { useLanguage } from "@/context/LanguageContext";
 import { slugify } from "@/lib/utils";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 interface DoctorModalsProps {
     isOpen: boolean;
@@ -276,12 +277,12 @@ export const DoctorModals: React.FC<DoctorModalsProps> = ({
                                 <a 
                                     href={`https://wa.me/6281291578559?text=${encodeURIComponent(
                                         lang === "en" 
-                                            ? `Hello Lyfline,\n\nI would like to make an appointment with ${doctor.name}`
-                                            : `Halo Lyfline,\n\nSaya ingin membuat janji temu dengan ${doctor.name}`
-                                    )}`} 
+                                            ? `Hello LYFLINE,\n\nI would like to make an appointment with ${doctor.name}`
+                                            : `Halo LYFLINE,\n\nSaya ingin membuat janji temu dengan ${doctor.name}`
+                                    )}`}
+                                    onClick={() => { trackWhatsAppClick("doctor_modal", doctor.name); onClose(); }}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    onClick={onClose} 
                                     className="w-full mt-2"
                                 >
                                     <Button

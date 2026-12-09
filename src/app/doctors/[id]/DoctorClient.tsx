@@ -10,6 +10,7 @@ import { type Doctor } from "@/data/doctorsData";
 import { isVideoUrl } from "@/lib/media";
 import { useLanguage } from "@/context/LanguageContext";
 import { slugify } from "@/lib/utils";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 interface DoctorClientProps {
   doctor: Doctor;
@@ -340,12 +341,13 @@ export default function DoctorClient({ doctor }: DoctorClientProps) {
                   <a
                     href={`https://wa.me/6281291578559?text=${encodeURIComponent(
                       lang === "en"
-                        ? `Hello Lyfline,\n\nI would like to make an appointment with ${doctor.name}`
-                        : `Halo Lyfline,\n\nSaya ingin membuat janji temu dengan ${doctor.name}`
+                        ? `Hello LYFLINE,\n\nI would like to make an appointment with ${doctor.name}`
+                        : `Halo LYFLINE,\n\nSaya ingin membuat janji temu dengan ${doctor.name}`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full"
+                    onClick={() => trackWhatsAppClick("doctor_detail", doctor.name)}
                   >
                     <Button
                       variant="primary"

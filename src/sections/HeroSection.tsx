@@ -8,6 +8,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { Button } from "@/components/Button";
 import { fetchPromoData } from "@/api/promo";
 import { WHATSAPP_HREF } from "@/lib/constants";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 export const HeroSection: React.FC = () => {
   const { lang } = useLanguage();
@@ -83,7 +84,7 @@ export const HeroSection: React.FC = () => {
 
           {/* Action Buttons */}
           <div className="self-stretch flex flex-row flex-wrap justify-start items-center gap-3">
-            <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+            <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick("hero", "consult_now")}>
               <Button
                 variant="primary"
                 text={lang === "en" ? "Consult Now" : "Konsultasi Sekarang"}

@@ -14,6 +14,8 @@ import { type Partner } from "@/data/partnersData";
 import { isVideoUrl } from "@/lib/media";
 import { useLanguage } from "@/context/LanguageContext";
 import { slugify } from "@/lib/utils";
+import { WHATSAPP_HREF } from "@/lib/constants";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 interface PartnerClientProps {
   partner: Partner;
@@ -224,6 +226,15 @@ export default function PartnerClient({ partner }: PartnerClientProps) {
                   onClick={() => setIsMapOpen(true)}
                 />
               )}
+
+              {/* WhatsApp CTA */}
+              <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="w-full md:w-auto" onClick={() => trackWhatsAppClick("partner_detail", partner.name)}>
+                <Button
+                  variant="primary"
+                  text="WhatsApp LYFLINE"
+                  className="w-full md:w-auto font-poppins text-base font-medium"
+                />
+              </Link>
             </div>
 
             {/* Right Side: Hospital Info & Location Details */}

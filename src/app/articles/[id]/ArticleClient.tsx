@@ -145,7 +145,7 @@ export default function ArticleClient({ article, otherArticles }: ArticleClientP
                   </>
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-linear-to-br from-red-500/10 to-blue-500/10">
-                    <span className="text-slate-400 font-poppins text-sm md:text-base">Lyfline Healthcare</span>
+                    <span className="text-slate-400 font-poppins text-sm md:text-base">LYFLINE Healthcare</span>
                   </div>
                 )}
               </div>

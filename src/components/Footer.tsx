@@ -7,6 +7,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { IconButton } from "@/components/IconButton";
 import { FloatingToolbar } from "./FloatingToolbar";
 import { WHATSAPP_HREF } from "@/lib/constants";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 export const Footer: React.FC = () => {
   const { t } = useLanguage();
@@ -46,6 +47,7 @@ export const Footer: React.FC = () => {
                   href={WHATSAPP_HREF}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick("footer", "phone")}
                   className="inline-flex justify-center items-center gap-2.5 text-white text-base font-medium font-poppins hover:opacity-80 transition-all duration-300 cursor-pointer"
                 >
                   <span
@@ -129,6 +131,12 @@ export const Footer: React.FC = () => {
                 >
                   {t("nav.articles")}
                 </Link>
+                <Link
+                  href="/faq"
+                  className="w-28 h-8 py-1 inline-flex justify-start items-center text-white text-base font-medium font-poppins hover:opacity-80 hover:pl-2 transition-all duration-300"
+                >
+                  {t("nav.faq")}
+                </Link>
                 {/* <Link
                   href="#footer"
                   className="w-28 h-8 py-1 inline-flex justify-start items-center text-white text-base font-medium font-poppins hover:opacity-80 hover:pl-2 transition-all duration-300"
@@ -198,7 +206,7 @@ export const Footer: React.FC = () => {
       {/* Decorative Brand Watermark */}
       <Image
         src="/icons/assets/lyflineHeart.svg"
-        alt="Lyfline Heart Logo"
+        alt="LYFLINE Heart Logo"
         width={120}
         height={120}
         className="absolute bottom-0 right-0 size-20 md:size-[120px] pointer-events-none select-none opacity-100"
