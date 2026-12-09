@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+import { NavBar } from "@/components/NavBar";
+import { Footer } from "@/components/Footer";
+import { FaqSection } from "@/sections/FaqSection";
+import { FAQ_ITEMS } from "@/data/faqData";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const description = "Frequently asked questions about medical treatment abroad with LYFLINE.";
+  return {
+    title: "FAQ",
+    description,
+    alternates: { canonical: "/faq" },
+    openGraph: { title: "FAQ | LYFLINE", description },
+  };
+}
+
+export default function FaqPage() {
+  // JSON-LD uses Indonesian text, the default language of the site.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      "@type": "Question",
+      name: item.question.id,
+      acceptedAnswer: { "@type": "Answer", text: item.answer.id },
+    })),
+  };
+
+  return (
+    <div className="flex flex-col min-h-screen bg-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <NavBar />
+      <main className="grow pt-20 w-full bg-primary-light flex flex-col justify-start items-center relative overflow-x-hidden">
+        <FaqSection />
+      </main>
+      <Footer />
+    </div>
+  );
+}
