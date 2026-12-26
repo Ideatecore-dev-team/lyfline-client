@@ -5,7 +5,8 @@ import { NavBar } from "@/components/NavBar";
 import { Footer } from "@/components/Footer";
 import PartnerClient from "./PartnerClient";
 import { mapDbPartnerToPartner, resolvePartnerByIdOrSlug, getPartnerSlugMap } from "@/app/api/partners/route";
-import { slugify } from "@/lib/utils";
+import { queryDoctors } from "@/lib/doctorsQuery";
+import { slugify, formatMetaDescription } from "@/lib/utils";
 
 export const revalidate = 14400;
 
@@ -44,13 +45,18 @@ export async function generateMetadata(
     ? [{ url: partner.images[0] }]
     : [];
 
+  const description = formatMetaDescription(
+    partner.descriptionIndonesia || partner.description,
+    `Pelajari layanan kesehatan dan dokter spesialis di ${partner.name} bersama LYFLINE.`
+  );
+
   return {
     title: partner.name,
-    description: partner.description || `Learn more about ${partner.name} healthcare services.`,
+    description,
     alternates: { canonical: `/partners/${partner.slug}` },
     openGraph: {
       title: `${partner.name} | LYFLINE`,
-      description: partner.description || `Learn more about ${partner.name} healthcare services.`,
+      description,
       images,
     },
   };
@@ -63,6 +69,10 @@ export default async function PartnerDetailPage({ params }: PageProps) {
   if (!partner) {
     notFound();
   }
+
+  const doctorsRes = await queryDoctors({ hospital_id: partner.id });
+  const initialDoctors = Array.isArray(doctorsRes) ? doctorsRes : doctorsRes.data || [];
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://lyfline.id";
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
@@ -79,11 +89,18 @@ export default async function PartnerDetailPage({ params }: PageProps) {
             telephone: partner.phone || undefined,
             email: partner.email || undefined,
             address: partner.address,
-            url: `${process.env.NEXT_PUBLIC_SITE_URL || "https://lyfline.id"}/partners/${partner.slug}`,
+            url: `${siteUrl}/partners/${partner.slug}`,
+            ...(initialDoctors.length > 0 && {
+              employee: initialDoctors.map((doc) => ({
+                "@type": "Physician",
+                name: doc.name,
+                url: `${siteUrl}/doctors/${doc.slug || slugify(doc.name)}`,
+              })),
+            }),
           }),
         }}
       />
-      <PartnerClient partner={partner} />
+      <PartnerClient partner={partner} initialDoctors={initialDoctors} />
       <Footer />
     </div>
   );

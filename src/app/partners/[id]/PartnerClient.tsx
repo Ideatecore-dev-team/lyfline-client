@@ -19,6 +19,7 @@ import { trackWhatsAppClick } from "@/lib/analytics";
 
 interface PartnerClientProps {
   partner: Partner;
+  initialDoctors?: Doctor[];
 }
 
 const getFlagUrl = (country: string) => {
@@ -45,12 +46,12 @@ const FALLBACK_PARTNER_IMAGES = [
   "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=800&q=80"
 ];
 
-export default function PartnerClient({ partner }: PartnerClientProps) {
+export default function PartnerClient({ partner, initialDoctors }: PartnerClientProps) {
   const { lang } = useLanguage();
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [isMapOpen, setIsMapOpen] = useState(false);
-  const [doctors, setDoctors] = useState<Doctor[]>([]);
-  const [doctorsLoading, setDoctorsLoading] = useState(true);
+  const [doctors, setDoctors] = useState<Doctor[]>(initialDoctors ?? []);
+  const [doctorsLoading, setDoctorsLoading] = useState(initialDoctors === undefined);
   const [showAllDoctors, setShowAllDoctors] = useState(false);
 
   const displayedDoctors = showAllDoctors ? doctors : doctors.slice(0, 8);
@@ -60,8 +61,9 @@ export default function PartnerClient({ partner }: PartnerClientProps) {
     ? partner.descriptionIndonesia
     : partner.description || "";
 
-  // Fetch doctors for this hospital by hospital_id
+  // Fetch doctors for this hospital only when not provided by SSR
   useEffect(() => {
+    if (initialDoctors !== undefined) return;
     let active = true;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setDoctorsLoading(true);
@@ -80,7 +82,7 @@ export default function PartnerClient({ partner }: PartnerClientProps) {
     return () => {
       active = false;
     };
-  }, [partner.id]);
+  }, [partner.id, initialDoctors]);
 
   const partnerImages = useMemo(() => {
     if (partner.images && partner.images.length > 0) {

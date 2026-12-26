@@ -162,9 +162,6 @@ export const FaqSection: React.FC = () => {
               className="w-full cursor-pointer"
             />
           </Link>
-          <a href="mailto:info@lyfline.id" className="text-sm font-poppins text-primary hover:underline">
-            info@lyfline.id
-          </a>
         </motion.aside>
       </div>
     </section>

@@ -1,6 +1,6 @@
 import { supabase } from "@/lib/supabase";
 import { type Partner } from "@/data/partnersData";
-import { slugify } from "@/lib/utils";
+import { slugify, normalizeBrandCasing } from "@/lib/utils";
 
 export interface DbPartner {
   id: string;
@@ -28,8 +28,8 @@ export function mapDbPartnerToPartner(dbPartner: DbPartner): Partner {
     phone: dbPartner.contact || "",
     email: dbPartner.email || "",
     address: dbPartner.address,
-    description: dbPartner.description || "",
-    descriptionIndonesia: dbPartner.description_indonesia || "",
+    description: normalizeBrandCasing(dbPartner.description || ""),
+    descriptionIndonesia: normalizeBrandCasing(dbPartner.description_indonesia || ""),
     mapsUrl: dbPartner.google_maps_link || "",
     logoUrl: dbPartner.hospital_logo || undefined,
     images: dbPartner.hospital_images || [],

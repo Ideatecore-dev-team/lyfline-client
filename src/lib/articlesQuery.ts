@@ -1,7 +1,7 @@
 import { supabase } from "@/lib/supabase";
 import { type BadgeVariant } from "@/components/Badge";
 import { type Article, type ArticleSection } from "@/data/articlesData";
-import { slugify } from "@/lib/utils";
+import { slugify, normalizeBrandCasing } from "@/lib/utils";
 
 export interface DbArticle {
   id: string;
@@ -145,8 +145,10 @@ export function mapDbArticleToArticle(dbArticle: DbArticle, fileList?: { name: s
 
   return {
     id: dbArticle.id,
-    title: dbArticle.article_title,
-    titleIndonesia: dbArticle.article_title_indonesia || undefined,
+    title: normalizeBrandCasing(dbArticle.article_title),
+    titleIndonesia: dbArticle.article_title_indonesia
+      ? normalizeBrandCasing(dbArticle.article_title_indonesia)
+      : undefined,
     date: formatDate(dbArticle.created_at),
     category: categoriesList.join(", "),
     categories: categoriesList,
@@ -158,10 +160,10 @@ export function mapDbArticleToArticle(dbArticle: DbArticle, fileList?: { name: s
     intro: intro,
     sections: sections,
     references: references,
-    htmlContent: htmlContent,
+    htmlContent: htmlContent ? normalizeBrandCasing(htmlContent) : undefined,
     introId: introId.length > 0 ? introId : undefined,
     sectionsId: sectionsId.length > 0 ? sectionsId : undefined,
-    htmlContentId: htmlContentId,
+    htmlContentId: htmlContentId ? normalizeBrandCasing(htmlContentId) : undefined,
   };
 }
 

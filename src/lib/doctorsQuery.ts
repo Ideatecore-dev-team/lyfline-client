@@ -1,6 +1,6 @@
 import { supabase } from "@/lib/supabase";
 import { type Doctor } from "@/data/doctorsData";
-import { slugify } from "@/lib/utils";
+import { slugify, normalizeBrandCasing } from "@/lib/utils";
 import { getPartnerSlugMap } from "@/lib/partnersQuery";
 
 export interface DbDoctor {
@@ -61,8 +61,8 @@ export function mapDbDoctorToDoctor(dbDoctor: DbDoctor, fileList?: { name: strin
     city: partnerObj?.city ?? undefined,
     address: partnerObj?.address ?? undefined,
     imageUrl,
-    description: dbDoctor.description || "",
-    descriptionIndonesia: dbDoctor.description_indonesia || "",
+    description: normalizeBrandCasing(dbDoctor.description || ""),
+    descriptionIndonesia: normalizeBrandCasing(dbDoctor.description_indonesia || ""),
     type: dbDoctor.type || "new",
   };
 }

@@ -7,7 +7,7 @@ import DoctorClient from "./DoctorClient";
 import { supabase } from "@/lib/supabase";
 import { mapDbDoctorToDoctor, resolveDoctorByIdOrSlug, getDoctorSlugMap } from "@/app/api/doctors/route";
 import { getPartnerSlugMap } from "@/app/api/partners/route";
-import { slugify } from "@/lib/utils";
+import { slugify, formatMetaDescription } from "@/lib/utils";
 
 export const revalidate = 14400;
 
@@ -51,8 +51,11 @@ export async function generateMetadata(
   }
 
   const images = doctor.imageUrl ? [{ url: doctor.imageUrl }] : [];
-  const plain = (doctor.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-  const description = plain || `Meet ${doctor.name}, ${doctor.title || "specialist"} at ${doctor.hospital || "LYFLINE Network"}.`;
+  const fallbackDesc = `Kenali ${doctor.name}, ${doctor.title || "dokter spesialis"} di ${doctor.hospital || "Jaringan LYFLINE"}.`;
+  const description = formatMetaDescription(
+    doctor.descriptionIndonesia || doctor.description,
+    fallbackDesc
+  );
   const title = doctor.title ? `${doctor.name} - ${doctor.title}` : doctor.name;
 
   return {
