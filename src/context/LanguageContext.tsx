@@ -1,14 +1,29 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import React, { createContext, useContext, useEffect, ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
 
-type Language = "en" | "id";
+export type Language = "en" | "id";
 
 interface LanguageContextType {
   lang: Language;
   setLang: (lang: Language) => void;
   toggleLang: () => void;
+  localizeHref: (href: string) => string;
   t: (key: string) => string;
+}
+
+export function localizePath(href: string, lang: Language): string {
+  if (!href || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("#")) {
+    return href;
+  }
+  const stripped = href === "/en" ? "/" : href.startsWith("/en/") ? href.slice(3) : href;
+  if (lang === "en") {
+    if (stripped === "/") return "/en";
+    if (stripped.startsWith("/#")) return `/en${stripped.slice(1)}`;
+    return `/en${stripped.startsWith("/") ? stripped : `/${stripped}`}`;
+  }
+  return stripped;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -109,41 +124,40 @@ const translations: Record<Language, Record<string, string>> = {
 };
 
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [lang, setLangState] = useState<Language>("id");
+  const pathname = usePathname() || "/";
+  const router = useRouter();
+  const isEnRoute = pathname === "/en" || pathname.startsWith("/en/");
+  const lang: Language = isEnRoute ? "en" : "id";
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const savedLang = localStorage.getItem("lyfline_lang") as Language;
-      if (savedLang === "en" || savedLang === "id") {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setLangState(savedLang);
-      }
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = lang;
     }
-  }, []);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("lyfline_lang", lang);
+    }
+  }, [lang]);
 
   const setLang = (newLang: Language) => {
-    setLangState(newLang);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("lyfline_lang", newLang);
-    }
+    if (newLang === lang) return;
+    const target = localizePath(pathname, newLang);
+    router.push(target);
   };
 
   const toggleLang = () => {
-    setLangState((prev) => {
-      const newLang = prev === "en" ? "id" : "en";
-      if (typeof window !== "undefined") {
-        localStorage.setItem("lyfline_lang", newLang);
-      }
-      return newLang;
-    });
+    const newLang: Language = lang === "en" ? "id" : "en";
+    const target = localizePath(pathname, newLang);
+    router.push(target);
   };
+
+  const localizeHref = (href: string) => localizePath(href, lang);
 
   const t = (key: string): string => {
     return translations[lang][key] || key;
   };
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, toggleLang, t }}>
+    <LanguageContext.Provider value={{ lang, setLang, toggleLang, localizeHref, t }}>
       {children}
     </LanguageContext.Provider>
   );

@@ -10,7 +10,7 @@ import { WHATSAPP_HREF } from "@/lib/constants";
 import { trackWhatsAppClick } from "@/lib/analytics";
 
 export const Footer: React.FC = () => {
-  const { t } = useLanguage();
+  const { localizeHref, t } = useLanguage();
 
   return (
     <footer
@@ -90,25 +90,25 @@ export const Footer: React.FC = () => {
               <div className="text-white/70 text-sm font-normal font-poppins">MENU</div>
               <div className="self-stretch flex flex-col justify-start items-start gap-3">
                 <Link
-                  href="/"
+                  href={localizeHref("/")}
                   className="w-28 h-8 py-1 inline-flex justify-start items-center text-white text-base font-medium font-poppins hover:opacity-80 hover:pl-2 transition-all duration-300"
                 >
                   {t("nav.home")}
                 </Link>
                 <Link
-                  href="/about"
+                  href={localizeHref("/about")}
                   className="w-28 h-8 py-1 inline-flex justify-start items-center text-white text-base font-medium font-poppins hover:opacity-80 hover:pl-2 transition-all duration-300"
                 >
                   {t("nav.about")}
                 </Link>
                 <Link
-                  href="/services"
+                  href={localizeHref("/services")}
                   className="w-28 h-8 py-1 inline-flex justify-start items-center text-white text-base font-medium font-poppins hover:opacity-80 hover:pl-2 transition-all duration-300"
                 >
                   {t("nav.services")}
                 </Link>
                 <Link
-                  href="/#doctors"
+                  href={localizeHref("/doctors")}
                   className="w-28 h-8 py-1 inline-flex justify-start items-center text-white text-base font-medium font-poppins hover:opacity-80 hover:pl-2 transition-all duration-300"
                 >
                   {t("nav.doctors")}
@@ -120,19 +120,19 @@ export const Footer: React.FC = () => {
               <div className="opacity-0 text-white/70 text-sm font-normal font-poppins select-none">MENUS</div>
               <div className="self-stretch flex flex-col justify-start items-start gap-3">
                 <Link
-                  href="/partners"
+                  href={localizeHref("/partners")}
                   className="w-28 h-8 py-1 inline-flex justify-start items-center text-white text-base font-medium font-poppins hover:opacity-80 hover:pl-2 transition-all duration-300"
                 >
                   {t("nav.partners")}
                 </Link>
                 <Link
-                  href="/articles"
+                  href={localizeHref("/articles")}
                   className="w-28 h-8 py-1 inline-flex justify-start items-center text-white text-base font-medium font-poppins hover:opacity-80 hover:pl-2 transition-all duration-300"
                 >
                   {t("nav.articles")}
                 </Link>
                 <Link
-                  href="/faq"
+                  href={localizeHref("/faq")}
                   className="w-28 h-8 py-1 inline-flex justify-start items-center text-white text-base font-medium font-poppins hover:opacity-80 hover:pl-2 transition-all duration-300"
                 >
                   {t("nav.faq")}

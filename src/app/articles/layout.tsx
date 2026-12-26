@@ -1,11 +1,10 @@
 import { Metadata } from "next";
+import { buildAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Healthcare Articles & Insights",
-  description: "Read the latest medical insights, health tips, and news from our healthcare experts.",
-  alternates: {
-    canonical: "/articles",
-  },
+  title: "Artikel & Wawasan Kesehatan",
+  description: "Baca artikel medis, tips kesehatan, dan berita terbaru dari para ahli bersama LYFLINE.",
+  alternates: buildAlternates("/articles", "id"),
 };
 
 export default function ArticlesLayout({ children }: { children: React.ReactNode }) {

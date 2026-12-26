@@ -1,12 +1,12 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { cache } from "react";
 import { NavBar } from "@/components/NavBar";
 import { Footer } from "@/components/Footer";
 import PartnerClient from "./PartnerClient";
-import { mapDbPartnerToPartner, resolvePartnerByIdOrSlug, getPartnerSlugMap } from "@/app/api/partners/route";
 import { queryDoctors } from "@/lib/doctorsQuery";
-import { slugify, formatMetaDescription } from "@/lib/utils";
+import { getPartnerData } from "@/lib/pageData";
+import { slugify } from "@/lib/utils";
+import { buildPartnerMetadata } from "@/lib/seo";
 
 export const revalidate = 14400;
 
@@ -18,48 +18,12 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
-const getPartnerData = cache(async (slug: string) => {
-  const partner = await resolvePartnerByIdOrSlug(slug);
-
-  if (!partner) {
-    return null;
-  }
-
-  const formatted = mapDbPartnerToPartner(partner);
-  const slugMap = await getPartnerSlugMap();
-  formatted.slug = slugMap.get(formatted.id) || slugify(formatted.name);
-  return formatted;
-});
-
 export async function generateMetadata(
   { params }: PageProps
 ): Promise<Metadata> {
   const { id } = await params;
   const partner = await getPartnerData(id);
-
-  if (!partner) {
-    return { title: "Partner Not Found", robots: { index: false, follow: false } };
-  }
-
-  const images = partner.images && partner.images.length > 0
-    ? [{ url: partner.images[0] }]
-    : [];
-
-  const description = formatMetaDescription(
-    partner.descriptionIndonesia || partner.description,
-    `Pelajari layanan kesehatan dan dokter spesialis di ${partner.name} bersama LYFLINE.`
-  );
-
-  return {
-    title: partner.name,
-    description,
-    alternates: { canonical: `/partners/${partner.slug}` },
-    openGraph: {
-      title: `${partner.name} | LYFLINE`,
-      description,
-      images,
-    },
-  };
+  return buildPartnerMetadata(partner, "id");
 }
 
 export default async function PartnerDetailPage({ params }: PageProps) {

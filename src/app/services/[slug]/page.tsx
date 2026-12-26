@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SERVICES } from "@/data/mockData";
+import { buildServiceMetadata } from "@/lib/seo";
 import ServicesView from "../ServicesView";
 
 interface PageProps {
@@ -15,14 +16,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const service = SERVICES.find((s) => s.slug === slug);
-  if (!service) return {};
-  return {
-    title: service.title,
-    description: service.description,
-    alternates: { canonical: `/services/${service.slug}` },
-    openGraph: { title: service.title, description: service.description },
-  };
+  return buildServiceMetadata(slug, "id");
 }
 
 export default async function ServiceDetailPage({ params }: PageProps) {

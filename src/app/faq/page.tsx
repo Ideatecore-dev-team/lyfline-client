@@ -3,14 +3,15 @@ import { NavBar } from "@/components/NavBar";
 import { Footer } from "@/components/Footer";
 import { FaqSection } from "@/sections/FaqSection";
 import { FAQ_ITEMS } from "@/data/faqData";
+import { buildAlternates } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const description = "Frequently asked questions about medical treatment abroad with LYFLINE.";
+  const description = "Pertanyaan yang sering diajukan seputar layanan fasilitasi medis dan berobat ke luar negeri bersama LYFLINE.";
   return {
     title: "FAQ",
     description,
-    alternates: { canonical: "/faq" },
-    openGraph: { title: "FAQ | LYFLINE", description },
+    alternates: buildAlternates("/faq", "id"),
+    openGraph: { title: "FAQ | LYFLINE", description, locale: "id_ID" },
   };
 }
 

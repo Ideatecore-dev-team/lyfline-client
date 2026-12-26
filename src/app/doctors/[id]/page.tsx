@@ -1,13 +1,10 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { cache } from "react";
 import { NavBar } from "@/components/NavBar";
 import { Footer } from "@/components/Footer";
 import DoctorClient from "./DoctorClient";
-import { supabase } from "@/lib/supabase";
-import { mapDbDoctorToDoctor, resolveDoctorByIdOrSlug, getDoctorSlugMap } from "@/app/api/doctors/route";
-import { getPartnerSlugMap } from "@/app/api/partners/route";
-import { slugify, formatMetaDescription } from "@/lib/utils";
+import { getDoctorData } from "@/lib/pageData";
+import { buildDoctorMetadata } from "@/lib/seo";
 
 export const revalidate = 14400;
 
@@ -19,52 +16,12 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
-const getDoctorData = cache(async (slug: string) => {
-  const doctor = await resolveDoctorByIdOrSlug(slug);
-
-  if (!doctor) {
-    return null;
-  }
-
-  // Fetch doctor photo file list from storage
-  const { data: fileList } = await supabase.storage
-    .from("Lyfline Files")
-    .list("Doctors");
-
-  const formattedDoctor = mapDbDoctorToDoctor(doctor, fileList || []);
-  const slugMap = await getDoctorSlugMap();
-  const partnerSlugMap = await getPartnerSlugMap();
-  formattedDoctor.slug = slugMap.get(doctor.id) || slugify(doctor.doctor_name);
-  formattedDoctor.hospitalSlug = doctor.hospital_id ? partnerSlugMap.get(doctor.hospital_id) : undefined;
-
-  return formattedDoctor;
-});
-
 export async function generateMetadata(
   { params }: PageProps
 ): Promise<Metadata> {
   const { id } = await params;
   const doctor = await getDoctorData(id);
-
-  if (!doctor) {
-    return { title: "Doctor Not Found", robots: { index: false, follow: false } };
-  }
-
-  const images = doctor.imageUrl ? [{ url: doctor.imageUrl }] : [];
-  const fallbackDesc = `Kenali ${doctor.name}, ${doctor.title || "dokter spesialis"} di ${doctor.hospital || "Jaringan LYFLINE"}.`;
-  const description = formatMetaDescription(
-    doctor.descriptionIndonesia || doctor.description,
-    fallbackDesc
-  );
-  const title = doctor.title ? `${doctor.name} - ${doctor.title}` : doctor.name;
-
-  return {
-    title,
-    description,
-    alternates: { canonical: `/doctors/${doctor.slug}` },
-    openGraph: { title: `${title} | LYFLINE`, description, type: "profile", images },
-    twitter: { card: "summary_large_image", title: `${title} | LYFLINE`, description },
-  };
+  return buildDoctorMetadata(doctor, "id");
 }
 
 export default async function DoctorDetailPage({ params }: PageProps) {

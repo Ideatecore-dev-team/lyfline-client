@@ -70,6 +70,11 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "/",
+    languages: {
+      id: "/",
+      en: "/en",
+      "x-default": "/",
+    },
   },
 };
 
