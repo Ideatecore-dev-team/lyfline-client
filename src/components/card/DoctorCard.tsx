@@ -6,6 +6,7 @@ import Image from "next/image";
 import { isVideoUrl } from "@/lib/media";
 import { Badge, type BadgeVariant } from "@/components/Badge";
 import { type Doctor } from "@/data/doctorsData";
+import { useLanguage, translateSpecialtyToId } from "@/context/LanguageContext";
 
 interface DoctorCardProps {
   doctor?: Doctor;
@@ -30,6 +31,9 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({
   isLoading = false,
   onViewDetails,
 }) => {
+  const { lang } = useLanguage();
+  const viewDetailsText = lang === "en" ? "View Details" : "Lihat Detail";
+
   const displayName = name || doctor?.name || "";
   const displayTitle = title || doctor?.title || "";
   const displayHospital = hospital || doctor?.hospital || "";
@@ -168,7 +172,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({
         <div className="self-stretch flex flex-col justify-start items-start gap-3">
           {/* Title Badge */}
           <Badge
-            text={displayTitle}
+            text={translateSpecialtyToId(displayTitle, lang)}
             variant={titleVariant}
             showDot={true}
           />
@@ -193,7 +197,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({
             }}
             className="self-stretch inline-flex justify-center items-center gap-2 text-primary text-sm underline font-medium font-poppins hover:text-primary/50 transition-colors group/link cursor-pointer border-none bg-transparent"
           >
-            View Details
+            {viewDetailsText}
             <span
               style={{
                 maskImage: 'url("/icons/Right 1.svg")',
@@ -208,7 +212,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({
             href={href}
             className="self-stretch inline-flex justify-center items-center gap-2 text-primary text-sm underline font-medium font-poppins hover:text-primary/50 transition-colors group/link"
           >
-            View Details
+            {viewDetailsText}
             <span
               style={{
                 maskImage: 'url("/icons/Right 1.svg")',

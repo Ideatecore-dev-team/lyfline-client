@@ -8,7 +8,7 @@ import { Button } from "@/components/Button";
 import { Badge } from "@/components/Badge";
 import { type Doctor } from "@/data/doctorsData";
 import { isVideoUrl } from "@/lib/media";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage, translateSpecialtyToId } from "@/context/LanguageContext";
 import { slugify } from "@/lib/utils";
 import { trackWhatsAppClick } from "@/lib/analytics";
 
@@ -194,7 +194,12 @@ export default function DoctorClient({ doctor }: DoctorClientProps) {
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {specialties.map((s, idx) => (
-                        <Badge key={idx} text={s} variant="red" showDot={true} />
+                        <Badge
+                          key={idx}
+                          text={translateSpecialtyToId(s, lang)}
+                          variant="red"
+                          showDot={true}
+                        />
                       ))}
                     </div>
                   </div>
@@ -320,6 +325,7 @@ export default function DoctorClient({ doctor }: DoctorClientProps) {
                           src={flagUrl}
                           alt={lang === "en" ? `${doctor.region} flag` : `Bendera ${doctor.region}`}
                           fill
+                          sizes="16px"
                           className="object-contain"
                           unoptimized
                         />
@@ -331,7 +337,7 @@ export default function DoctorClient({ doctor }: DoctorClientProps) {
                       </div>
                     )}
                     <span className="justify-start text-primary text-sm font-normal font-poppins">
-                      {doctor.city && doctor.region ? `${doctor.city}, ${doctor.region}` : doctor.region}
+                      {doctor.location || (doctor.city && doctor.region ? `${doctor.city}, ${doctor.region}` : doctor.region)}
                     </span>
                   </div>
                 </div>

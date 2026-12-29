@@ -80,7 +80,7 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ isHomePage = f
           transition={{ duration: 0.65, ease: "easeOut" }}
           viewport={{ once: true, margin: "-60px" }}
         >
-          <div className="text-primary/50 text-sm font-normal font-poppins tracking-wider uppercase">
+          <div className="text-slate-600 text-sm font-normal font-poppins tracking-wider uppercase">
             {lang === "en" ? "WORLD CLASS NETWORK" : "JARINGAN KELAS DUNIA"}
           </div>
           <h2 className="text-primary text-3xl font-medium font-sans mt-1">

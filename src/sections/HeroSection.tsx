@@ -32,12 +32,16 @@ export const HeroSection: React.FC = () => {
   return (
     <section className="relative w-full overflow-hidden bg-[#0C3D49]">
       {/* Background Image layer */}
-      <div
-        className="absolute inset-0 bg-cover bg-center z-0"
-        style={{
-          backgroundImage: `url('/background-images/bg-hero-1.webp')`
-        }}
-      />
+      <picture className="absolute inset-0 z-0 pointer-events-none">
+        <source media="(max-width: 768px)" srcSet="/background-images/bg-hero-1-mobile.webp" type="image/webp" />
+        <img
+          src="/background-images/bg-hero-1.webp"
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          className="w-full h-full object-cover object-center"
+        />
+      </picture>
       {/* Brand blue tint overlay for contrast and layout legibility */}
       <div className="absolute inset-0 backdrop-blur-[2px] z-0" style={{ backgroundColor: "#345E98CC" }} />
 

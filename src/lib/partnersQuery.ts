@@ -1,6 +1,6 @@
 import { supabase } from "@/lib/supabase";
 import { type Partner } from "@/data/partnersData";
-import { slugify, normalizeBrandCasing } from "@/lib/utils";
+import { slugify, normalizeBrandCasing, escapeIlike } from "@/lib/utils";
 
 export interface DbPartner {
   id: string;
@@ -19,11 +19,27 @@ export interface DbPartner {
   updated_at: string;
 }
 
+/**
+ * Build a deduplicated "City, Country" location string.
+ * If the city is empty or duplicates the country (case-insensitive), the
+ * country alone is shown — e.g. "Singapore, Singapore" -> "Singapore",
+ * "Kuala Lumpur, Malaysia" -> "Kuala Lumpur, Malaysia".
+ */
+export function buildLocation(city: string | undefined, country: string | undefined): string {
+  const trimmedCity = (city || "").trim();
+  const trimmedCountry = (country || "").trim();
+  if (!trimmedCity) return trimmedCountry;
+  const normalizedCity = trimmedCity.toLowerCase();
+  const normalizedCountry = trimmedCountry.toLowerCase();
+  if (normalizedCity === normalizedCountry) return trimmedCountry;
+  return `${trimmedCity}, ${trimmedCountry}`;
+}
+
 export function mapDbPartnerToPartner(dbPartner: DbPartner): Partner {
   return {
     id: dbPartner.id,
     name: dbPartner.hospital_name,
-    location: `${dbPartner.city}, ${dbPartner.country}`,
+    location: buildLocation(dbPartner.city, dbPartner.country),
     country: dbPartner.country,
     phone: dbPartner.contact || "",
     email: dbPartner.email || "",
@@ -129,7 +145,7 @@ export async function resolvePartnerByIdOrSlug(idOrSlug: string): Promise<DbPart
     .order("created_at", { ascending: true });
 
   for (const word of words) {
-    dbQuery = dbQuery.ilike("hospital_name", `%${word}%`);
+    dbQuery = dbQuery.ilike("hospital_name", `%${escapeIlike(word)}%`);
   }
 
   const { data: partners } = await dbQuery;

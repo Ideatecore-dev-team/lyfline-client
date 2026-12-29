@@ -99,6 +99,18 @@ const TickerColumns = () => (
 
 export default function ServicesView({ activeSlug }: { activeSlug?: string }) {
   const { lang } = useLanguage();
+
+  // Service-specific H1 (topic heading). When no slug is provided (e.g. the
+  // /services overview page) the generic "LYFLINE Services" heading is used.
+  const serviceH1: Record<string, string> = {
+    "medical-concierge": lang === "en" ? "Medical Concierge" : "Layanan Concierge Medis",
+    "medical-tourism": lang === "en" ? "Medical Tourism" : "Wisata Medis ke Luar Negeri",
+    "medical-check-up": lang === "en" ? "Individual & Corporate Medical Check-Up (MCU)" : "Medical Check-Up (MCU) Individu & Perusahaan",
+    "homecare": lang === "en" ? "Homecare: IV Drip, Blood Test & Home Nursing" : "Homecare: Infus, Cek Darah & Perawat ke Rumah",
+    "medical-evacuation": lang === "en" ? "Emergency Medical Evacuation" : "Evakuasi Medis Darurat",
+  };
+  const serviceSlogan = lang === "en" ? "Healthcare Beyond Borders" : "Perawatan Kesehatan Lintas Batas";
+  const pageH1 = activeSlug ? serviceH1[activeSlug] ?? serviceH1["medical-concierge"] : (lang === "en" ? "LYFLINE Services" : "Layanan LYFLINE");
   // First services card is open by default (index 0)
   const [openCardIdx, setOpenCardIdx] = useState<number | null>(Math.max(0, SERVICES.findIndex(s => s.slug === activeSlug)));
   const serviceParam = SERVICES.find(s => s.slug === activeSlug)?.id ?? null;
@@ -159,11 +171,11 @@ export default function ServicesView({ activeSlug }: { activeSlug?: string }) {
                       aria-hidden="true"
                     />
                     <h1 className="justify-start text-primary text-3xl font-semibold font-sans">
-                      {lang === "en" ? "Healthcare Beyond Borders" : "Layanan Kesehatan Lintas Batas"}
+                      {pageH1}
                     </h1>
                   </div>
                   <span className="justify-start text-primary/50 text-sm font-normal font-poppins">
-                    {lang === "en" ? "OUR SERVICES" : "LAYANAN KAMI"}
+                    {serviceSlogan}
                   </span>
                 </div>
               </motion.div>

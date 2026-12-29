@@ -104,7 +104,7 @@ export const ServicesSection: React.FC = () => {
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
         >
-          <div className="text-primary/50 text-sm font-normal font-poppins tracking-wider">
+          <div className="text-slate-600 text-sm font-normal font-poppins tracking-wider">
             {lang === "en" ? "OUR SERVICES" : "LAYANAN KAMI"}
           </div>
           <div className="inline-flex justify-start items-center gap-3 mt-2">

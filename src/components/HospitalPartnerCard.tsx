@@ -47,6 +47,7 @@ export const HospitalPartnerCard: React.FC<HospitalPartnerCardProps> = ({
               src={flag}
               alt={`${country} flag`}
               fill
+              sizes="14px"
               className="object-contain"
             />
           </div>

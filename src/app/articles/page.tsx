@@ -257,7 +257,7 @@ export default function ArticlesPage() {
                     >
                       <ArticleCard
                         title={lang === "id" && article.titleIndonesia ? article.titleIndonesia : article.title}
-                        date={article.date}
+                        rawDate={article.rawDate}
                         category={article.category}
                         categories={article.categories}
                         categoryVariant={article.categoryVariant}

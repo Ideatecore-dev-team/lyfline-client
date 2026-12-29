@@ -84,7 +84,7 @@ export const FaqSection: React.FC = () => {
         animate={riseIn}
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
-        <span className="text-primary/50 text-sm font-poppins">FAQ</span>
+        <span className="text-slate-600 text-sm font-poppins">FAQ</span>
         <div className="self-stretch inline-flex justify-start items-center gap-3">
           <span
             style={{

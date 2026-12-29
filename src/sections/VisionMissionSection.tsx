@@ -42,7 +42,7 @@ export const VisionMissionSection: React.FC = () => {
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
         >
-          <span className="self-stretch text-primary/50 text-sm font-normal font-poppins tracking-wider">
+          <span className="self-stretch text-slate-600 text-sm font-normal font-poppins tracking-wider">
             {lang === "en" ? "OUR VISION & MISSION" : "VISI & MISI KAMI"}
           </span>
           <div className="inline-flex justify-center items-center gap-3 mt-1">

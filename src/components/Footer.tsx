@@ -160,7 +160,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   aria-label="Instagram"
                 >
-                  <IconButton variant="primary-outline" icon="Instagram" />
+                  <IconButton variant="primary-outline" icon="Instagram" aria-label="Instagram" />
                 </a>
 
                 {/* Threads (using public/icons) */}
@@ -170,7 +170,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   aria-label="Threads"
                 >
-                  <IconButton variant="primary-outline" icon="Threats" />
+                  <IconButton variant="primary-outline" icon="Threats" aria-label="Threads" />
                 </a>
 
                 {/* Tiktok (using public/icons) */}
@@ -180,7 +180,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   aria-label="Tiktok"
                 >
-                  <IconButton variant="primary-outline" icon="tiktok" />
+                  <IconButton variant="primary-outline" icon="tiktok" aria-label="TikTok" />
                 </a>
 
                 {/* YouTube (using public/icons) */}
@@ -190,7 +190,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   aria-label="YouTube"
                 >
-                  <IconButton variant="primary-outline" icon="youtube" />
+                  <IconButton variant="primary-outline" icon="youtube" aria-label="YouTube" />
                 </a>
 
               </div>

@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { isVideoUrl } from "@/lib/media";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface PartnerCardProps {
     name: string;
@@ -20,6 +21,9 @@ export const PartnerCard: React.FC<PartnerCardProps> = ({
     logoUrl,
     href = "#",
 }) => {
+    const { lang } = useLanguage();
+    const viewDetailsText = lang === "en" ? "View Details" : "Lihat Detail";
+
     return (
         <div className="w-full min-w-[254px] max-w-[288px] h-full bg-white rounded-3xl shadow-[0px_2px_2px_0px_rgba(0,0,0,0.10)] outline -outline-offset-2 outline-stone-50 flex flex-col justify-between items-start overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-md">
 
@@ -44,6 +48,7 @@ export const PartnerCard: React.FC<PartnerCardProps> = ({
                                 src={logoUrl}
                                 alt={`${name} Logo`}
                                 fill
+                                sizes="(max-width: 768px) 100vw, 288px"
                                 className="object-cover"
                             />
                         )}
@@ -73,7 +78,7 @@ export const PartnerCard: React.FC<PartnerCardProps> = ({
                     href={href}
                     className="self-stretch inline-flex justify-center items-center gap-2 text-primary text-sm underline font-medium font-poppins hover:text-primary/50 transition-colors group"
                 >
-                    View Details
+                    {viewDetailsText}
                     <span
                         style={{
                             maskImage: 'url("/icons/Right 1.svg")',

@@ -3,7 +3,7 @@ import { supabase } from "@/lib/supabase";
 import { slugify } from "@/lib/utils";
 import { mapDbDoctorToDoctor, resolveDoctorByIdOrSlug, getDoctorSlugMap } from "@/app/api/doctors/route";
 import { mapDbPartnerToPartner, resolvePartnerByIdOrSlug, getPartnerSlugMap } from "@/app/api/partners/route";
-import { mapDbArticleToArticle, resolveArticleByIdOrSlug, getArticleSlugMap, type DbArticle } from "@/app/api/articles/route";
+import { mapDbArticleToArticle, resolveArticleByIdOrSlug, getArticleSlugMap, formatRawDate, type DbArticle } from "@/app/api/articles/route";
 
 export const getDoctorData = cache(async (slug: string) => {
   const doctor = await resolveDoctorByIdOrSlug(slug);
@@ -57,6 +57,7 @@ export const getOtherArticles = cache(async (excludeId: string) => {
 
   return (articles || []).map((art: DbArticle) => {
     const mapped = mapDbArticleToArticle(art, fileList);
+    mapped.rawDate = mapped.rawDate || formatRawDate(art.created_at);
     mapped.slug = slugMap.get(mapped.id) || slugify(mapped.title);
     return mapped;
   });

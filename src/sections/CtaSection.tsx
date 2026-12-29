@@ -53,6 +53,7 @@ export const CtaSection: React.FC = () => {
               src="/Illustration/LogoIllustration.webp"
               alt="LYFLINE Logo Illustration"
               fill
+              sizes="150px"
               className="object-contain"
             />
           </div>

@@ -170,3 +170,47 @@ export const useLanguage = () => {
   }
   return context;
 };
+
+/**
+ * Indonesian translations for common doctor specialty labels.
+ * Used only when the active language is "id". English specialties pass through
+ * unchanged.
+ */
+export const SPECIALTY_TRANSLATIONS_ID: Record<string, string> = {
+  "orthopedic": "Dokter Spesialis Ortopedi",
+  "orthopedics": "Dokter Spesialis Ortopedi",
+  "orthopedic surgeon": "Dokter Spesialis Ortopedi",
+  "orthopaedic surgeon": "Dokter Spesialis Ortopedi",
+  "orthopedic surgeon/orl": "Dokter Spesialis Ortopedi",
+  cardiologist: "Dokter Spesialis Jantung",
+  cardiology: "Dokter Spesialis Jantung",
+  urologist: "Dokter Spesialis Urologi",
+  urology: "Dokter Spesialis Urologi",
+  rheumatologist: "Dokter Spesialis Reumatologi",
+  oncologist: "Dokter Spesialis Onkologi",
+  oncology: "Dokter Spesialis Onkologi",
+  "dermatologist": "Dokter Spesialis Kulit dan Kelamin (Sp.KK)",
+  "neurologist": "Dokter Spesialis Saraf",
+  "neurosurgeon": "Dokter Spesialis Bedah Saraf",
+  "eye specialist": "Dokter Spesialis Mata",
+  "ophthalmologist": "Dokter Spesialis Mata",
+  "ear, nose & throat (ent)": "Dokter Spesialis THT-KL",
+  "ent": "Dokter Spesialis THT-KL",
+  "pediatrician": "Dokter Spesialis Anak",
+  "general practitioner": "Dokter Umum",
+  "general surgeon": "Dokter Spesialis Bedah Umum",
+  "gastroenterologist": "Dokter Spesialis Gastroenterologi",
+  "internal medicine": "Dokter Spesialis Penyakit Dalam",
+  "psychiatrist": "Dokter Spesialis Kedokteran Jiwa (Sp.KJ)",
+  "obstetrician-gynecologist": "Dokter Spesialis Kebidanan dan Kandungan",
+  "gynecologist": "Dokter Spesialis Kebidanan dan Kandungan",
+  "anesthesiologist": "Dokter Spesialis Anestesiologi",
+  "family medicine": "Dokter Umum",
+};
+
+/** Translate a single specialty label to Indonesian when lang is "id". */
+export function translateSpecialtyToId(specialty: string, lang: "en" | "id"): string {
+  if (lang !== "id") return specialty;
+  const key = specialty.toLowerCase().trim();
+  return SPECIALTY_TRANSLATIONS_ID[key] || specialty;
+}

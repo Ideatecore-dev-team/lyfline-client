@@ -5,10 +5,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { Badge, type BadgeVariant } from "@/components/Badge";
 import { isVideoUrl } from "@/lib/media";
+import { useLanguage } from "@/context/LanguageContext";
+import { formatDate } from "@/lib/articlesQuery";
 
 interface ArticleCardProps {
   title: string;
-  date: string;
+  /** Raw ISO date from the DB (created_at). Formatted with the active language. */
+  rawDate?: string;
+  /** Pre-formatted date (kept for backwards compatibility). */
+  date?: string;
   category: string;
   categories?: string[];
   categoryVariant?: BadgeVariant;
@@ -19,6 +24,7 @@ interface ArticleCardProps {
 
 export const ArticleCard: React.FC<ArticleCardProps> = ({
   title,
+  rawDate,
   date,
   category,
   categories,
@@ -27,6 +33,8 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
   imageUrl,
   href = "#",
 }) => {
+  const { lang } = useLanguage();
+  const displayDate = rawDate ? formatDate(rawDate, lang) : (date || "");
   return (
     <div className="w-full max-w-[384px] bg-white rounded-[32px] shadow-[0px_2px_2px_0px_rgba(0,0,0,0.10)] outline-2 -outline-offset-2 outline-stone-50 inline-flex flex-col justify-start items-start group transition-all duration-300 hover:scale-[1.02] hover:shadow-md">
 
@@ -79,7 +87,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
               className="size-4 bg-primary mask-contain mask-no-repeat mask-center shrink-0"
               aria-hidden="true"
             />
-            <span className="justify-start text-primary text-sm font-normal font-poppins">{date}</span>
+            <span className="justify-start text-primary text-sm font-normal font-poppins">{displayDate}</span>
           </div>
 
           {/* Category Badge(s) */}

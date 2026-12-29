@@ -67,6 +67,7 @@ export const NavBar: React.FC = () => {
                   src={lang === "en" ? "/Flags/GB-UKM - United Kingdom.svg" : "/Flags/ID - Indonesia.svg"}
                   alt={lang === "en" ? "English" : "Bahasa Indonesia"}
                   fill
+                  sizes="16px"
                   unoptimized
                   className="object-contain"
                 />
@@ -190,6 +191,7 @@ export const NavBar: React.FC = () => {
                         src={lang === "en" ? "/Flags/GB-UKM - United Kingdom.svg" : "/Flags/ID - Indonesia.svg"}
                         alt="Language"
                         fill
+                        sizes="20px"
                         unoptimized
                         className="object-cover"
                       />

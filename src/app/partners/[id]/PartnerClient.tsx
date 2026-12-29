@@ -14,7 +14,7 @@ import { type Partner } from "@/data/partnersData";
 import { isVideoUrl } from "@/lib/media";
 import { useLanguage } from "@/context/LanguageContext";
 import { slugify } from "@/lib/utils";
-import { WHATSAPP_HREF } from "@/lib/constants";
+import { buildPartnerWhatsAppHref } from "@/lib/constants";
 import { trackWhatsAppClick } from "@/lib/analytics";
 
 interface PartnerClientProps {
@@ -230,7 +230,13 @@ export default function PartnerClient({ partner, initialDoctors }: PartnerClient
               )}
 
               {/* WhatsApp CTA */}
-              <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="w-full md:w-auto" onClick={() => trackWhatsAppClick("partner_detail", partner.name)}>
+              <Link
+                href={buildPartnerWhatsAppHref(partner.name, lang)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full md:w-auto"
+                onClick={() => trackWhatsAppClick("partner_detail", partner.name)}
+              >
                 <Button
                   variant="primary"
                   text="WhatsApp LYFLINE"
@@ -274,6 +280,7 @@ export default function PartnerClient({ partner, initialDoctors }: PartnerClient
                           src={flagUrl}
                           alt={lang === "en" ? `${partner.country} flag` : `Bendera ${partner.country}`}
                           fill
+                          sizes="16px"
                           className="object-contain"
                           unoptimized
                         />
@@ -288,40 +295,6 @@ export default function PartnerClient({ partner, initialDoctors }: PartnerClient
                       {partner.location}
                     </span>
                   </div>
-
-                  {/* Phone Item */}
-                  {partner.phone && (
-                    <div className="px-3 py-1.5 bg-primary/10 rounded-[64px] inline-flex justify-center items-center gap-2">
-                      <span
-                        style={{
-                          maskImage: 'url("/icons/Message 18.svg")',
-                          WebkitMaskImage: 'url("/icons/Message 18.svg")',
-                        }}
-                        className="size-4 bg-primary mask-contain mask-no-repeat mask-center shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span className="justify-start text-primary text-sm font-normal font-poppins">
-                        {partner.phone}
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Email Item */}
-                  {partner.email && (
-                    <div className="px-3 py-1.5 bg-primary/10 rounded-[64px] inline-flex justify-center items-center gap-2">
-                      <span
-                        style={{
-                          maskImage: 'url("/icons/Message 36.svg")',
-                          WebkitMaskImage: 'url("/icons/Message 36.svg")',
-                        }}
-                        className="size-4 bg-primary mask-contain mask-no-repeat mask-center shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span className="justify-start text-primary text-sm font-normal font-poppins">
-                        {partner.email}
-                      </span>
-                    </div>
-                  )}
 
                   {/* Address Item */}
                   {partner.address && (
