@@ -5,12 +5,19 @@ else
   PM="npm"
 fi
 
-echo "🔍 Running pre-commit validation checks (lint & build) using $PM..."
+echo "🔍 Running pre-commit validation checks (lint, test & build) using $PM..."
 
 # Run linting
 if ! $PM run lint; then
   echo ""
   echo "❌ [PRE-COMMIT ERROR] ESLint checks failed! Please fix the linting errors listed above before committing."
+  exit 1
+fi
+
+# Run unit tests
+if ! $PM run test; then
+  echo ""
+  echo "❌ [PRE-COMMIT ERROR] Unit tests ($PM run test) failed! Please fix the failing tests before committing."
   exit 1
 fi
 
