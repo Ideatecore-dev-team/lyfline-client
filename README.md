@@ -54,11 +54,116 @@ The application consists of the following user-facing routes:
 | `/` | Landing Page | Dynamic sections (Hero, About, Services, Partners, Why Us, Testimonials, Articles) |
 | `/about` | About Us | Brand Vision, Mission, and Core Values |
 | `/services` | Our Services | Interactive Accordion and deep link redirection |
+| `/services/[slug]` | Service Detail | Dedicated service page with localized heading, scope, and CTA |
 | `/doctors` | Doctors Directory | Real-time name search and filter dropdowns (Region, Hospital, Specialty) |
 | `/partners` | Partner Hospitals | Multi-country tab-indexed grid of accredited hospitals |
 | `/partners/[id]` | Hospital Profile | Staggered image slider, contact details, dynamic maps preview, and hospital doctors list |
-| `/articles` | Articles & Blog | Health and lifestyle articles |
+| `/articles` | Articles & Blog | Health and lifestyle articles with formatted Indonesian dates |
 | `/articles/[id]` | Article Content | Dynamic blog content display |
+| `/faq` | FAQ | Frequently asked questions about cross-border care and pricing |
+| `/en/*` | English Locale Routes | English-localized mirror routes for international visitors |
+| `/robots.txt` | Crawler Directives | Generated via `src/app/robots.ts` |
+| `/sitemap.xml` | XML Sitemap | Generated via `src/app/sitemap.ts` for all public & localized routes |
+
+---
+
+## 📸 UI Screenshots (Desktop & Mobile)
+
+<table>
+  <thead>
+    <tr>
+      <th>Page</th>
+      <th>Desktop (1440×900)</th>
+      <th>Mobile (390×844)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Home</b> (<code>/</code>)</td>
+      <td align="center"><a href="docs/images/desktop/home.webp"><img src="docs/images/desktop/home.webp" height="220" alt="Home Desktop"></a><br><sub>Desktop (1440×900)</sub></td>
+      <td align="center"><a href="docs/images/mobile/home.webp"><img src="docs/images/mobile/home.webp" height="220" alt="Home Mobile"></a><br><sub>Mobile (390×844)</sub></td>
+    </tr>
+    <tr>
+      <td><b>About</b> (<code>/about</code>)</td>
+      <td align="center"><a href="docs/images/desktop/about.webp"><img src="docs/images/desktop/about.webp" height="220" alt="About Desktop"></a><br><sub>Desktop (1440×900)</sub></td>
+      <td align="center"><a href="docs/images/mobile/about.webp"><img src="docs/images/mobile/about.webp" height="220" alt="About Mobile"></a><br><sub>Mobile (390×844)</sub></td>
+    </tr>
+    <tr>
+      <td><b>Services</b> (<code>/services/medical-concierge</code>)</td>
+      <td align="center"><a href="docs/images/desktop/services.webp"><img src="docs/images/desktop/services.webp" height="220" alt="Services Desktop"></a><br><sub>Desktop (1440×900)</sub></td>
+      <td align="center"><a href="docs/images/mobile/services.webp"><img src="docs/images/mobile/services.webp" height="220" alt="Services Mobile"></a><br><sub>Mobile (390×844)</sub></td>
+    </tr>
+    <tr>
+      <td><b>Doctors</b> (<code>/doctors</code>)</td>
+      <td align="center"><a href="docs/images/desktop/doctors.webp"><img src="docs/images/desktop/doctors.webp" height="220" alt="Doctors Desktop"></a><br><sub>Desktop (1440×900)</sub></td>
+      <td align="center"><a href="docs/images/mobile/doctors.webp"><img src="docs/images/mobile/doctors.webp" height="220" alt="Doctors Mobile"></a><br><sub>Mobile (390×844)</sub></td>
+    </tr>
+    <tr>
+      <td><b>Partners</b> (<code>/partners</code>)</td>
+      <td align="center"><a href="docs/images/desktop/partners.webp"><img src="docs/images/desktop/partners.webp" height="220" alt="Partners Desktop"></a><br><sub>Desktop (1440×900)</sub></td>
+      <td align="center"><a href="docs/images/mobile/partners.webp"><img src="docs/images/mobile/partners.webp" height="220" alt="Partners Mobile"></a><br><sub>Mobile (390×844)</sub></td>
+    </tr>
+    <tr>
+      <td><b>Articles</b> (<code>/articles</code>)</td>
+      <td align="center"><a href="docs/images/desktop/articles.webp"><img src="docs/images/desktop/articles.webp" height="220" alt="Articles Desktop"></a><br><sub>Desktop (1440×900)</sub></td>
+      <td align="center"><a href="docs/images/mobile/articles.webp"><img src="docs/images/mobile/articles.webp" height="220" alt="Articles Mobile"></a><br><sub>Mobile (390×844)</sub></td>
+    </tr>
+    <tr>
+      <td><b>Services Overview</b> (<code>/services</code>)</td>
+      <td align="center"><a href="docs/images/desktop/services-list.webp"><img src="docs/images/desktop/services-list.webp" height="220" alt="Services Overview Desktop"></a><br><sub>Desktop (1440×900)</sub></td>
+      <td align="center"><a href="docs/images/mobile/services-list.webp"><img src="docs/images/mobile/services-list.webp" height="220" alt="Services Overview Mobile"></a><br><sub>Mobile (390×844)</sub></td>
+    </tr>
+    <tr>
+      <td><b>Doctor Detail</b> (<code>/doctors/[slug]</code>)</td>
+      <td align="center"><a href="docs/images/desktop/doctor-detail.webp"><img src="docs/images/desktop/doctor-detail.webp" height="220" alt="Doctor Detail Desktop"></a><br><sub>Desktop (1440×900)</sub></td>
+      <td align="center"><a href="docs/images/mobile/doctor-detail.webp"><img src="docs/images/mobile/doctor-detail.webp" height="220" alt="Doctor Detail Mobile"></a><br><sub>Mobile (390×844)</sub></td>
+    </tr>
+    <tr>
+      <td><b>Partner Detail</b> (<code>/partners/[slug]</code>)</td>
+      <td align="center"><a href="docs/images/desktop/partner-detail.webp"><img src="docs/images/desktop/partner-detail.webp" height="220" alt="Partner Detail Desktop"></a><br><sub>Desktop (1440×900)</sub></td>
+      <td align="center"><a href="docs/images/mobile/partner-detail.webp"><img src="docs/images/mobile/partner-detail.webp" height="220" alt="Partner Detail Mobile"></a><br><sub>Mobile (390×844)</sub></td>
+    </tr>
+    <tr>
+      <td><b>Article Detail</b> (<code>/articles/[slug]</code>)</td>
+      <td align="center"><a href="docs/images/desktop/article-detail.webp"><img src="docs/images/desktop/article-detail.webp" height="220" alt="Article Detail Desktop"></a><br><sub>Desktop (1440×900)</sub></td>
+      <td align="center"><a href="docs/images/mobile/article-detail.webp"><img src="docs/images/mobile/article-detail.webp" height="220" alt="Article Detail Mobile"></a><br><sub>Mobile (390×844)</sub></td>
+    </tr>
+    <tr>
+      <td><b>FAQ</b> (<code>/faq</code>)</td>
+      <td align="center"><a href="docs/images/desktop/faq.webp"><img src="docs/images/desktop/faq.webp" height="220" alt="FAQ Desktop"></a><br><sub>Desktop (1440×900)</sub></td>
+      <td align="center"><a href="docs/images/mobile/faq.webp"><img src="docs/images/mobile/faq.webp" height="220" alt="FAQ Mobile"></a><br><sub>Mobile (390×844)</sub></td>
+    </tr>
+    <tr>
+      <td><b>English Home</b> (<code>/en</code>)</td>
+      <td align="center"><a href="docs/images/desktop/en-home.webp"><img src="docs/images/desktop/en-home.webp" height="220" alt="English Home Desktop"></a><br><sub>Desktop (1440×900)</sub></td>
+      <td align="center"><a href="docs/images/mobile/en-home.webp"><img src="docs/images/mobile/en-home.webp" height="220" alt="English Home Mobile"></a><br><sub>Mobile (390×844)</sub></td>
+    </tr>
+  </tbody>
+</table>
+
+### Lighthouse Audit
+
+Production Lighthouse audit on `/` (`http://127.0.0.1:3199/`):
+
+| Mode | Performance | Accessibility | Best Practices | SEO |
+| :--- | :---: | :---: | :---: | :---: |
+| **Desktop** (`--preset=desktop`) | 100 | 100 | 100 | 100 |
+| **Mobile** (default) | 100 | 100 | 100 | 100 |
+
+<table>
+  <thead>
+    <tr>
+      <th>Lighthouse Desktop</th>
+      <th>Lighthouse Mobile</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><a href="docs/images/lighthouse-desktop.webp"><img src="docs/images/lighthouse-desktop.webp" height="260" alt="Lighthouse Desktop Report"></a><br><sub>Desktop (100 / 100 / 100 / 100)</sub></td>
+      <td align="center"><a href="docs/images/lighthouse-mobile.webp"><img src="docs/images/lighthouse-mobile.webp" height="260" alt="Lighthouse Mobile Report"></a><br><sub>Mobile (100 / 100 / 100 / 100)</sub></td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
@@ -128,12 +233,13 @@ If you are an AI assistant pair-programming on this repository, you **MUST** str
 
 ---
 
-## 🛠️ Code Validation Hooks (Husky)
+## 🧪 Testing & Pre-commit Hook (Husky)
 
-We enforce linting and compilation pre-commit hooks to ensure master branch integrity.
-*   **Trigger**: Pre-commit
-*   **Commands**: `pnpm run lint && pnpm run build`
-*   **Result**: Any TypeScript, syntax, or compilation warnings/errors will abort the commit.
+We enforce linting, unit testing, and production compilation on every commit to ensure branch integrity.
+*   **Trigger**: Pre-commit (`.husky/pre-commit`)
+*   **Pipeline**: `pnpm run lint` → `pnpm run test` → `pnpm run build`
+*   **Test Runner**: `pnpm run test` executes edge-case unit tests using the Node built-in test runner (`node --test`).
+*   **Result**: Any lint error, failing unit test, TypeScript error, or Next.js build failure aborts the commit.
 
 ---
 
@@ -153,9 +259,10 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ### Available Scripts
 - `pnpm dev`: Starts the Next.js development server.
+- `pnpm test`: Runs edge-case unit tests via the Node built-in test runner.
+- `pnpm lint`: Validates the codebase style using ESLint.
 - `pnpm build`: Performs TypeScript checks and builds an optimized production package.
 - `pnpm start`: Runs the compiled Next.js build.
-- `pnpm lint`: Validates the codebase style using ESLint.
 
 ---
 
