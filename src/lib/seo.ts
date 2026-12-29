@@ -8,7 +8,7 @@ import { isVideoUrl } from "@/lib/media";
 
 export type SeoLang = "id" | "en";
 
-export const DEFAULT_OG_IMAGE_PATH = "/images/og-default.jpg";
+export const DEFAULT_OG_IMAGE_PATH = "/logoBlack.webp";
 export const DEFAULT_OG_IMAGE = {
   url: DEFAULT_OG_IMAGE_PATH,
   width: 1200,

@@ -278,7 +278,7 @@ describe("buildPartnerMetadata", () => {
     );
     assert.equal(meta.title, "General Hospital");
   });
-  it("default OG image '/images/og-default.jpg' when no images", () => {
+  it("default OG image '/logoBlack.webp' when no images", () => {
     const meta = buildPartnerMetadata(
       {
         id: "4",
@@ -291,7 +291,7 @@ describe("buildPartnerMetadata", () => {
       "id"
     );
     assert.deepEqual(meta.openGraph?.images, [
-      { url: "/images/og-default.jpg", width: 1200, height: 630, alt: "LYFLINE" },
+      { url: "/logoBlack.webp", width: 1200, height: 630, alt: "LYFLINE" },
     ]);
   });
   it("skips video URLs and picks first real image or falls back to default OG image", () => {
@@ -299,21 +299,21 @@ describe("buildPartnerMetadata", () => {
       { url: "https://cdn.example.com/photo.jpg" },
     ]);
     assert.deepEqual(pickOgImages(["https://cdn.example.com/only-video.mp4", "   ", null]), [
-      { url: "/images/og-default.jpg", width: 1200, height: 630, alt: "LYFLINE" },
+      { url: "/logoBlack.webp", width: 1200, height: 630, alt: "LYFLINE" },
     ]);
     const docMeta = buildDoctorMetadata(
       { id: "d1", name: "dr. Budi", slug: "dr-budi", imageUrl: "https://cdn.example.com/clip.mp4" } as never,
       "id"
     );
     assert.deepEqual(docMeta.openGraph?.images, [
-      { url: "/images/og-default.jpg", width: 1200, height: 630, alt: "LYFLINE" },
+      { url: "/logoBlack.webp", width: 1200, height: 630, alt: "LYFLINE" },
     ]);
     const artMeta = buildArticleMetadata(
       { id: "a1", title: "Artikel Tes", slug: "artikel-tes", imageUrl: "" } as never,
       "id"
     );
     assert.deepEqual(artMeta.openGraph?.images, [
-      { url: "/images/og-default.jpg", width: 1200, height: 630, alt: "LYFLINE" },
+      { url: "/logoBlack.webp", width: 1200, height: 630, alt: "LYFLINE" },
     ]);
   });
 });
