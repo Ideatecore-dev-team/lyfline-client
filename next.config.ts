@@ -79,6 +79,16 @@ const nextConfig: NextConfig = {
         destination: "/services",
         permanent: true,
       },
+      {
+        source: "/partners/phythai-hospital",
+        destination: "/partners/phyathai-hospital",
+        permanent: true,
+      },
+      {
+        source: "/en/partners/phythai-hospital",
+        destination: "/en/partners/phyathai-hospital",
+        permanent: true,
+      },
     ];
 
     const redirectFromHost = process.env.REDIRECT_FROM_HOST;

@@ -3,7 +3,7 @@ import { NavBar } from "@/components/NavBar";
 import { Footer } from "@/components/Footer";
 import { FaqSection } from "@/sections/FaqSection";
 import { FAQ_ITEMS } from "@/data/faqData";
-import { buildAlternates } from "@/lib/seo";
+import { buildAlternates, DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const description = "Pertanyaan yang sering diajukan seputar layanan fasilitasi medis dan berobat ke luar negeri bersama LYFLINE.";
@@ -11,7 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "FAQ",
     description,
     alternates: buildAlternates("/faq", "id"),
-    openGraph: { title: "FAQ | LYFLINE", description, locale: "id_ID" },
+    openGraph: { title: "FAQ | LYFLINE", description, locale: "id_ID", images: [DEFAULT_OG_IMAGE] },
+    twitter: { card: "summary_large_image", title: "FAQ | LYFLINE", description, images: [DEFAULT_OG_IMAGE.url] },
   };
 }
 

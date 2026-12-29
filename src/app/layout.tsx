@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Plus_Jakarta_Sans, Poppins } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { IS_PRODUCTION } from "@/lib/constants";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://lyfline.id"),
   title: {
     template: "%s | LYFLINE",
-    default: "LYFLINE | Medical Concierge & Tourism",
+    default: "LYFLINE | Layanan Concierge & Wisata Medis",
   },
   description: "LYFLINE simplifies your healthcare journey by providing seamless access to world-class hospitals locally & globally.",
   icons: {
@@ -43,26 +44,19 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "LYFLINE" }],
   openGraph: {
-    title: "LYFLINE | Medical Concierge & Tourism",
+    title: "LYFLINE | Layanan Concierge & Wisata Medis",
     description: "LYFLINE simplifies your healthcare journey by providing seamless access to world-class hospitals locally & globally.",
     url: process.env.NEXT_PUBLIC_SITE_URL || "https://lyfline.id",
     siteName: "LYFLINE",
     locale: "id_ID",
     type: "website",
-    images: [
-      {
-        url: "/logoBlack.webp",
-        width: 1200,
-        height: 630,
-        alt: "LYFLINE",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "LYFLINE | Medical Concierge & Tourism",
+    title: "LYFLINE | Layanan Concierge & Wisata Medis",
     description: "LYFLINE simplifies your healthcare journey by providing seamless access to world-class hospitals locally & globally.",
-    images: ["/logoBlack.webp"],
+    images: [DEFAULT_OG_IMAGE.url],
   },
   robots: {
     index: IS_PRODUCTION,

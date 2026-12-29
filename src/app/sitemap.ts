@@ -1,6 +1,5 @@
 import { MetadataRoute } from "next";
 import { supabase } from "@/lib/supabase";
-import { slugify } from "@/lib/utils";
 import { getArticleSlugMap } from "@/app/api/articles/route";
 import { getPartnerSlugMap } from "@/app/api/partners/route";
 import { getDoctorSlugMap } from "@/app/api/doctors/route";
@@ -36,19 +35,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   try {
-    const { data: articles } = await supabase
-      .from("articles")
-      .select("id, article_title, updated_at")
-      .eq("is_published", true);
-
-    const articleSlugMap = await getArticleSlugMap();
-    if (articles) {
-      articles.forEach((article) => {
-        const slug = articleSlugMap.get(article.id) || slugify(article.article_title);
-        const mod = article.updated_at ? new Date(article.updated_at) : new Date();
-        routes.push(...buildEntry(`/articles/${slug}`, "weekly", 0.7, mod));
+    const [{ data: articles }, articleSlugMap] = await Promise.all([
+      supabase.from("articles").select("id, updated_at"),
+      getArticleSlugMap(),
+    ]);
+    const articleUpdatedMap = new Map(
+      (articles || []).map((a) => [a.id, a.updated_at ? new Date(a.updated_at) : new Date()])
+    );
+    articleSlugMap.forEach((slug, id) => {
+      routes.push({
+        url: `${baseUrl}/articles/${slug}`,
+        lastModified: articleUpdatedMap.get(id) || new Date(),
+        changeFrequency: "weekly",
+        priority: 0.7,
       });
-    }
+    });
 
     const partnerSlugMap = await getPartnerSlugMap();
     partnerSlugMap.forEach((slug) =>
