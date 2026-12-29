@@ -4,11 +4,18 @@ import {
   mapDbArticleToArticle,
   resolveArticleByIdOrSlug,
   getArticleSlugMap,
+  formatRawDate,
   type DbArticle,
   type FetchArticlesOptions,
 } from "@/lib/articlesQuery";
 
-export { mapDbArticleToArticle, resolveArticleByIdOrSlug, getArticleSlugMap, type DbArticle };
+export {
+  mapDbArticleToArticle,
+  resolveArticleByIdOrSlug,
+  getArticleSlugMap,
+  formatRawDate,
+  type DbArticle,
+};
 
 export async function GET(request: Request) {
   try {
@@ -33,8 +40,7 @@ export async function GET(request: Request) {
     const result = await queryArticles(options);
     return NextResponse.json(result);
   } catch (error: unknown) {
-    const errorMsg = error instanceof Error ? error.message : String(error);
     console.error("API error fetching articles:", error);
-    return NextResponse.json({ error: errorMsg }, { status: 500 });
+    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }

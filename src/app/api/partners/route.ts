@@ -27,8 +27,7 @@ export async function GET(request: Request) {
     const result = await queryPartners(options);
     return NextResponse.json(result);
   } catch (error: unknown) {
-    const errorMsg = error instanceof Error ? error.message : String(error);
     console.error("API error fetching partners:", error);
-    return NextResponse.json({ error: errorMsg }, { status: 500 });
+    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }

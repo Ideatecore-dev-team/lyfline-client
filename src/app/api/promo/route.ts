@@ -6,8 +6,7 @@ export async function GET() {
     const data = await fetchPromoData();
     return NextResponse.json(data);
   } catch (error: unknown) {
-    const errorMsg = error instanceof Error ? error.message : String(error);
     console.error("API error fetching promo settings:", error);
-    return NextResponse.json({ error: errorMsg }, { status: 500 });
+    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }

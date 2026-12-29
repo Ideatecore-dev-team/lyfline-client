@@ -72,3 +72,8 @@ export function formatMetaDescription(
   const cut = lastSpace > maxLength * 0.6 ? slice.slice(0, lastSpace) : slice;
   return `${cut.replace(/[.,;:!?-]+$/, "").trim()}…`;
 }
+
+// Escape LIKE wildcards so user input matches literally in ilike / or() filters.
+export function escapeIlike(text: string) {
+  return text.replace(/[\\%_]/g, (c) => `\\${c}`);
+}
