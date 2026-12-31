@@ -67,6 +67,7 @@ export const AboutServices: React.FC = () => {
               src="/Illustration/ServicesIllustration.webp"
               alt="Services Illustration"
               fill
+              sizes="192px"
               className="object-contain"
             />
           </div>

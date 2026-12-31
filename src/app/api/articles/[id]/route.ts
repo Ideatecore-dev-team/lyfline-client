@@ -16,6 +16,6 @@ export async function GET(request: Request, context: RouteContext) {
       return NextResponse.json({ error: "Article not found" }, { status: 404 });
     }
     console.error(`API error fetching article:`, error);
-    return NextResponse.json({ error: errorMsg }, { status: 500 });
+    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }

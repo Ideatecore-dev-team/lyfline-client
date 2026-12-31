@@ -119,7 +119,7 @@ export const WhyUsSection: React.FC = () => {
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
         >
-          <span className="text-primary/50 text-sm font-normal font-poppins">
+          <span className="text-slate-600 text-sm font-normal font-poppins">
             {lang === "en" ? "WHY LYFLINE?" : "MENGAPA LYFLINE?"}
           </span>
           <h2 className="text-primary text-3xl font-medium font-poppins">

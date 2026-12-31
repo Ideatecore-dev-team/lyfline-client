@@ -1,7 +1,7 @@
 import { supabase } from "@/lib/supabase";
 import { type BadgeVariant } from "@/components/Badge";
 import { type Article, type ArticleSection } from "@/data/articlesData";
-import { slugify } from "@/lib/utils";
+import { slugify, normalizeBrandCasing, escapeIlike } from "@/lib/utils";
 
 export interface DbArticle {
   id: string;
@@ -46,20 +46,64 @@ export function getNearestVariant(hexInput: string | string[]): BadgeVariant {
   return "green";
 }
 
-export function formatDate(dateString: string): string {
+/** Format an ISO date string using the active language.
+ *  ID  -> "18 Juli 2026"
+ *  EN  -> "July 18, 2026"
+ */
+export function formatDate(dateString: string, lang: "en" | "id" = "id"): string {
   try {
     const date = new Date(dateString);
-    const months = [
+    if (Number.isNaN(date.getTime())) return dateString;
+    const monthsId = [
       "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+    ];
+    const monthsEn = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December",
     ];
     const day = date.getDate();
-    const month = months[date.getMonth()];
     const year = date.getFullYear();
-    return `${month} ${day}, ${year}`;
+    return lang === "id"
+      ? `${day} ${monthsId[date.getMonth()]} ${year}`
+      : `${monthsEn[date.getMonth()]} ${day}, ${year}`;
   } catch {
     return dateString;
   }
+}
+
+/** Return the raw, unformatted ISO date string from the database. */
+export function formatRawDate(dateString: string): string {
+  return (dateString || "").trim();
+}
+
+/**
+ * Promote standalone bold lines (e.g. `<p><b>Subheading</b></p>`,
+ * `<p><strong>Subheading</strong></p>`, or bare `<b>Subheading</b>`) into
+ * semantic `<h2>` headings while preserving inline bold inside paragraphs.
+ */
+export function normalizeArticleHeadings(html: string): string {
+  if (!html) return html;
+
+  let result = html.replace(
+    /<(p|div)(?:\s[^>]*)?>\s*<(b|strong)(?:\s[^>]*)?>([^<]+)<\/\2>\s*(?:<br\s*\/?>\s*)?<\/\1>/gi,
+    (match, _blockTag: string, _boldTag: string, text: string) => {
+      const trimmed = text.trim();
+      return trimmed ? `<h2>${trimmed}</h2>` : match;
+    }
+  );
+
+  result = result
+    .split(/\r?\n/)
+    .map((line) => {
+      const match = line.match(/^\s*<(b|strong)(?:\s[^>]*)?>([^<]+)<\/\1>\s*(?:<br\s*\/?>)?\s*$/i);
+      if (!match) return line;
+      const trimmed = match[2].trim();
+      return trimmed ? `<h2>${trimmed}</h2>` : line;
+    })
+    .join("\n");
+
+  return result;
 }
 
 export function mapDbArticleToArticle(dbArticle: DbArticle, fileList?: { name: string }[]): Article {
@@ -80,10 +124,10 @@ export function mapDbArticleToArticle(dbArticle: DbArticle, fileList?: { name: s
     imageUrl = parsed.imageUrl || imageUrl || "";
     readTime = parsed.readTime || "";
     if (parsed.html) {
-      htmlContent = parsed.html;
+      htmlContent = normalizeArticleHeadings(parsed.html);
     }
   } catch {
-    htmlContent = content;
+    htmlContent = normalizeArticleHeadings(content);
     const cleanText = content.replace(/<[^>]*>/g, " ").trim();
     const paragraphs = cleanText.split(/\n\s*\n/).map((p: string) => p.trim()).filter(Boolean);
     if (paragraphs.length > 0) {
@@ -106,10 +150,10 @@ export function mapDbArticleToArticle(dbArticle: DbArticle, fileList?: { name: s
       introId = parsedId.intro || [];
       sectionsId = parsedId.sections || [];
       if (parsedId.html) {
-        htmlContentId = parsedId.html;
+        htmlContentId = normalizeArticleHeadings(parsedId.html);
       }
     } catch {
-      htmlContentId = contentId;
+      htmlContentId = normalizeArticleHeadings(contentId);
       const cleanText = contentId.replace(/<[^>]*>/g, " ").trim();
       const paragraphs = cleanText.split(/\n\s*\n/).map((p: string) => p.trim()).filter(Boolean);
       if (paragraphs.length > 0) {
@@ -145,9 +189,12 @@ export function mapDbArticleToArticle(dbArticle: DbArticle, fileList?: { name: s
 
   return {
     id: dbArticle.id,
-    title: dbArticle.article_title,
-    titleIndonesia: dbArticle.article_title_indonesia || undefined,
-    date: formatDate(dbArticle.created_at),
+    title: normalizeBrandCasing(dbArticle.article_title),
+    titleIndonesia: dbArticle.article_title_indonesia
+      ? normalizeBrandCasing(dbArticle.article_title_indonesia)
+      : undefined,
+    date: formatDate(dbArticle.created_at, "id"),
+    rawDate: formatRawDate(dbArticle.created_at),
     category: categoriesList.join(", "),
     categories: categoriesList,
     categoryColors: colorsList,
@@ -158,10 +205,10 @@ export function mapDbArticleToArticle(dbArticle: DbArticle, fileList?: { name: s
     intro: intro,
     sections: sections,
     references: references,
-    htmlContent: htmlContent,
+    htmlContent: htmlContent ? normalizeBrandCasing(htmlContent) : undefined,
     introId: introId.length > 0 ? introId : undefined,
     sectionsId: sectionsId.length > 0 ? sectionsId : undefined,
-    htmlContentId: htmlContentId,
+    htmlContentId: htmlContentId ? normalizeBrandCasing(htmlContentId) : undefined,
   };
 }
 
@@ -242,7 +289,7 @@ export async function resolveArticleByIdOrSlug(idOrSlug: string): Promise<DbArti
     .order("created_at", { ascending: true });
 
   for (const word of words) {
-    dbQuery = dbQuery.ilike("article_title", `%${word}%`);
+    dbQuery = dbQuery.ilike("article_title", `%${escapeIlike(word)}%`);
   }
 
   const { data: articles } = await dbQuery;
@@ -271,7 +318,7 @@ export async function queryArticles(
   }
 
   if (search && search.trim() !== "") {
-    query = query.ilike("article_title", `%${search.trim()}%`);
+    query = query.ilike("article_title", `%${escapeIlike(search.trim())}%`);
   }
 
   if (category && category !== "All Categories") {

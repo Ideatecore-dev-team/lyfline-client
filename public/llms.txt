@@ -1,0 +1,24 @@
+# LYFLINE
+
+> LYFLINE (lyfline.id) adalah layanan medical concierge dan wisata medis dari Indonesia. Kami membantu pasien mengakses rumah sakit dan dokter spesialis terbaik di dalam dan luar negeri, mulai dari konsultasi hingga pemulihan.
+> LYFLINE (lyfline.id) is a medical concierge and medical tourism service from Indonesia. We connect patients to leading hospitals and specialist doctors locally and abroad, from consultation through recovery.
+
+## Layanan / Services
+- Medical Concierge: https://lyfline.id/services/medical-concierge
+- Medical Tourism: https://lyfline.id/services/medical-tourism
+- Medical Check-Up (MCU) individu & korporat: https://lyfline.id/services/medical-check-up
+- Homecare: https://lyfline.id/services/homecare
+- Emergency Medical Evacuation: https://lyfline.id/services/medical-evacuation
+
+## Jaringan / Network
+- Dokter spesialis / Specialist doctors: https://lyfline.id/doctors
+- Rumah sakit mitra / Partner hospitals (Indonesia, Singapore, Malaysia, Thailand, China, Japan, South Korea, India, Taiwan): https://lyfline.id/partners
+- Artikel kesehatan / Health articles: https://lyfline.id/articles
+- Tentang kami / About: https://lyfline.id/about
+- Sitemap: https://lyfline.id/sitemap.xml
+
+## Kontak / Contact
+- Email: info@lyfline.id
+- WhatsApp: +62 812-9157-8559
+- Instagram: https://www.instagram.com/lyfline.id/
+- Bahasa / Languages: Indonesia, English

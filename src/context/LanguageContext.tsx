@@ -1,14 +1,29 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import React, { createContext, useContext, useEffect, ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
 
-type Language = "en" | "id";
+export type Language = "en" | "id";
 
 interface LanguageContextType {
   lang: Language;
   setLang: (lang: Language) => void;
   toggleLang: () => void;
+  localizeHref: (href: string) => string;
   t: (key: string) => string;
+}
+
+export function localizePath(href: string, lang: Language): string {
+  if (!href || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("#")) {
+    return href;
+  }
+  const stripped = href === "/en" ? "/" : href.startsWith("/en/") ? href.slice(3) : href;
+  if (lang === "en") {
+    if (stripped === "/") return "/en";
+    if (stripped.startsWith("/#")) return `/en${stripped.slice(1)}`;
+    return `/en${stripped.startsWith("/") ? stripped : `/${stripped}`}`;
+  }
+  return stripped;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -22,6 +37,7 @@ const translations: Record<Language, Record<string, string>> = {
     "nav.doctors": "Doctors",
     "nav.partners": "Partners",
     "nav.articles": "Articles",
+    "nav.faq": "FAQ",
     "nav.appointment": "Appointment",
     "nav.select_language": "Select Language",
 
@@ -67,6 +83,7 @@ const translations: Record<Language, Record<string, string>> = {
     "nav.doctors": "Dokter",
     "nav.partners": "Mitra",
     "nav.articles": "Artikel",
+    "nav.faq": "FAQ",
     "nav.appointment": "Janji Temu",
     "nav.select_language": "Pilih Bahasa",
 
@@ -107,41 +124,40 @@ const translations: Record<Language, Record<string, string>> = {
 };
 
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [lang, setLangState] = useState<Language>("en");
+  const pathname = usePathname() || "/";
+  const router = useRouter();
+  const isEnRoute = pathname === "/en" || pathname.startsWith("/en/");
+  const lang: Language = isEnRoute ? "en" : "id";
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const savedLang = localStorage.getItem("lyfline_lang") as Language;
-      if (savedLang === "en" || savedLang === "id") {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setLangState(savedLang);
-      }
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = lang;
     }
-  }, []);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("lyfline_lang", lang);
+    }
+  }, [lang]);
 
   const setLang = (newLang: Language) => {
-    setLangState(newLang);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("lyfline_lang", newLang);
-    }
+    if (newLang === lang) return;
+    const target = localizePath(pathname, newLang);
+    router.push(target);
   };
 
   const toggleLang = () => {
-    setLangState((prev) => {
-      const newLang = prev === "en" ? "id" : "en";
-      if (typeof window !== "undefined") {
-        localStorage.setItem("lyfline_lang", newLang);
-      }
-      return newLang;
-    });
+    const newLang: Language = lang === "en" ? "id" : "en";
+    const target = localizePath(pathname, newLang);
+    router.push(target);
   };
+
+  const localizeHref = (href: string) => localizePath(href, lang);
 
   const t = (key: string): string => {
     return translations[lang][key] || key;
   };
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, toggleLang, t }}>
+    <LanguageContext.Provider value={{ lang, setLang, toggleLang, localizeHref, t }}>
       {children}
     </LanguageContext.Provider>
   );
@@ -154,3 +170,47 @@ export const useLanguage = () => {
   }
   return context;
 };
+
+/**
+ * Indonesian translations for common doctor specialty labels.
+ * Used only when the active language is "id". English specialties pass through
+ * unchanged.
+ */
+export const SPECIALTY_TRANSLATIONS_ID: Record<string, string> = {
+  "orthopedic": "Dokter Spesialis Ortopedi",
+  "orthopedics": "Dokter Spesialis Ortopedi",
+  "orthopedic surgeon": "Dokter Spesialis Ortopedi",
+  "orthopaedic surgeon": "Dokter Spesialis Ortopedi",
+  "orthopedic surgeon/orl": "Dokter Spesialis Ortopedi",
+  cardiologist: "Dokter Spesialis Jantung",
+  cardiology: "Dokter Spesialis Jantung",
+  urologist: "Dokter Spesialis Urologi",
+  urology: "Dokter Spesialis Urologi",
+  rheumatologist: "Dokter Spesialis Reumatologi",
+  oncologist: "Dokter Spesialis Onkologi",
+  oncology: "Dokter Spesialis Onkologi",
+  "dermatologist": "Dokter Spesialis Kulit dan Kelamin (Sp.KK)",
+  "neurologist": "Dokter Spesialis Saraf",
+  "neurosurgeon": "Dokter Spesialis Bedah Saraf",
+  "eye specialist": "Dokter Spesialis Mata",
+  "ophthalmologist": "Dokter Spesialis Mata",
+  "ear, nose & throat (ent)": "Dokter Spesialis THT-KL",
+  "ent": "Dokter Spesialis THT-KL",
+  "pediatrician": "Dokter Spesialis Anak",
+  "general practitioner": "Dokter Umum",
+  "general surgeon": "Dokter Spesialis Bedah Umum",
+  "gastroenterologist": "Dokter Spesialis Gastroenterologi",
+  "internal medicine": "Dokter Spesialis Penyakit Dalam",
+  "psychiatrist": "Dokter Spesialis Kedokteran Jiwa (Sp.KJ)",
+  "obstetrician-gynecologist": "Dokter Spesialis Kebidanan dan Kandungan",
+  "gynecologist": "Dokter Spesialis Kebidanan dan Kandungan",
+  "anesthesiologist": "Dokter Spesialis Anestesiologi",
+  "family medicine": "Dokter Umum",
+};
+
+/** Translate a single specialty label to Indonesian when lang is "id". */
+export function translateSpecialtyToId(specialty: string, lang: "en" | "id"): string {
+  if (lang !== "id") return specialty;
+  const key = specialty.toLowerCase().trim();
+  return SPECIALTY_TRANSLATIONS_ID[key] || specialty;
+}

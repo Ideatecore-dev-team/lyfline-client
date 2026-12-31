@@ -37,8 +37,7 @@ export async function GET(request: Request) {
     const result = await queryDoctors(options);
     return NextResponse.json(result);
   } catch (error: unknown) {
-    const errorMsg = error instanceof Error ? error.message : String(error);
     console.error("API error fetching doctors:", error);
-    return NextResponse.json({ error: errorMsg }, { status: 500 });
+    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }

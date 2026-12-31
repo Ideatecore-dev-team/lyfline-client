@@ -9,6 +9,7 @@ import { NoiseTexture } from "@/components/magicui/NoiseTexture";
 import { useLanguage } from "@/context/LanguageContext";
 import Link from "next/link";
 import { WHATSAPP_HREF } from "@/lib/constants";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 export const CtaSection: React.FC = () => {
   const { lang } = useLanguage();
@@ -50,8 +51,9 @@ export const CtaSection: React.FC = () => {
           <div className="hidden lg:block absolute right-12 top-1/2 -translate-y-1/2 w-[150px] h-[150px] pointer-events-none z-0">
             <Image
               src="/Illustration/LogoIllustration.webp"
-              alt="Lyfline Logo Illustration"
+              alt="LYFLINE Logo Illustration"
               fill
+              sizes="150px"
               className="object-contain"
             />
           </div>
@@ -64,7 +66,7 @@ export const CtaSection: React.FC = () => {
             )}
           </h2>
 
-          <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="z-10">
+          <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="z-10" onClick={() => trackWhatsAppClick("cta_section", "book_appointment")}>
             <Button
               variant="outline-white"
               text={lang === "en" ? "Book Your Appointment" : "Jadwalkan Janji Temu Anda"}

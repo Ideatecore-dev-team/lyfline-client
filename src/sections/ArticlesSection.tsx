@@ -71,7 +71,7 @@ export const ArticlesSection: React.FC = () => {
           {/* Header text matching the articles page header style */}
           <div className="flex flex-col justify-start items-start gap-1">
             <div>
-              <span className="text-primary/50 text-sm font-medium font-poppins">
+              <span className="text-slate-600 text-sm font-medium font-poppins">
                 {lang === "en" ? "DISCOVER" : "TEMUKAN"}
               </span>
             </div>
@@ -118,6 +118,7 @@ export const ArticlesSection: React.FC = () => {
               <motion.div key={article.id} variants={cardVariants} className="w-full max-w-[384px] flex justify-center">
                 <ArticleCard
                   title={lang === "id" && article.titleIndonesia ? article.titleIndonesia : article.title}
+                  rawDate={article.rawDate}
                   date={article.date}
                   category={article.category}
                   categories={article.categories}

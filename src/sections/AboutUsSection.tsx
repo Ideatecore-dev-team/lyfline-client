@@ -34,6 +34,18 @@ export interface AboutUsSectionProps {
 export const AboutUsSection: React.FC<AboutUsSectionProps> = ({ showButton = true, isAboutPage = false }) => {
   const { lang } = useLanguage();
 
+  // On the /about page, the <h1> must be a topic heading (not the slogan).
+  // The slogan is demoted to a <p>/<span> subtitle.
+  const isAboutH1 = isAboutPage;
+  const HeadingTag = isAboutPage ? "h1" : "h2";
+
+  const aboutH1 =
+    lang === "en"
+      ? "About LYFLINE: Medical Concierge Since 2020"
+      : "Tentang LYFLINE: Concierge Medis Sejak 2020";
+  const aboutSlogan =
+    lang === "en" ? "Healthcare Beyond Borders" : "Perawatan Kesehatan Lintas Batas";
+
   return (
     <section id="about-us" className="w-full bg-transparent flex justify-center">
       <div className={`w-full py-12 relative bg-white flex flex-col justify-start items-center gap-2.5 overflow-hidden ${isAboutPage ? "" : "rounded-bl-[48px] rounded-br-[48px] outline -outline-offset-1 outline-gray-200"
@@ -72,12 +84,23 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({ showButton = tru
             >
               <div className="w-full px-6 py-8 bg-primary/10 rounded-3xl flex flex-col justify-start items-start gap-6">
                 <div className="flex flex-col justify-start items-start gap-2">
-                  <div className="text-primary/50 text-sm font-normal font-poppins tracking-wider">
+                  <div className="text-slate-600 text-sm font-normal font-poppins tracking-wider">
                     {lang === "en" ? "WHO WE ARE" : "SIAPA KAMI"}
                   </div>
-                  <h2 className="text-primary text-3xl font-medium font-poppins leading-tight">
-                    {lang === "en" ? "Healthcare Beyond Borders" : "Perawatan Kesehatan Lintas Batas"}
-                  </h2>
+                  {isAboutH1 ? (
+                    <>
+                      <HeadingTag className="text-primary text-3xl font-medium font-poppins leading-tight">
+                        {aboutH1}
+                      </HeadingTag>
+                      <p className="text-slate-600 text-base font-normal font-poppins">
+                        {aboutSlogan}
+                      </p>
+                    </>
+                  ) : (
+                    <HeadingTag className="text-primary text-3xl font-medium font-poppins leading-tight">
+                      {lang === "en" ? "Healthcare Beyond Borders" : "Perawatan Kesehatan Lintas Batas"}
+                    </HeadingTag>
+                  )}
                 </div>
 
                 <div className="text-black text-base font-normal font-poppins leading-relaxed space-y-4 text-justify">
@@ -90,7 +113,7 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({ showButton = tru
                         Simply reach out to LYFLINE and share your medical history with us. Our team will help you explore the most suitable recommended doctors, hospitals or clinics, preferred destinations, treatment options, travel arrangements, and more — all tailored to your needs and wants.
                       </p>
                       <p>
-                        With LYFLINE, <span className="font-medium text-accent">there are no hidden fees, no admin fees and no service fees.</span>
+                        With LYFLINE, <span className="font-medium text-red-700">there are no hidden fees, no admin fees and no service fees.</span>
                       </p>
                     </>
                   ) : (
@@ -102,7 +125,7 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({ showButton = tru
                         Cukup hubungi LYFLINE dan bagikan riwayat kesehatan Anda. Tim kami akan membantu Anda menjelajahi pilihan dokter yang direkomendasikan, rumah sakit atau klinik, tujuan pilihan, opsi perawatan, pengaturan perjalanan, dan banyak lagi — semuanya disesuaikan dengan kebutuhan dan keinginan Anda.
                       </p>
                       <p>
-                        Dengan LYFLINE, <span className="font-medium text-accent">tidak ada biaya tersembunyi, tidak ada biaya administrasi, dan tidak ada biaya layanan.</span>
+                        Dengan LYFLINE, <span className="font-medium text-red-700">tidak ada biaya tersembunyi, tidak ada biaya administrasi, dan tidak ada biaya layanan.</span>
                       </p>
                     </>
                   )}
@@ -128,7 +151,7 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({ showButton = tru
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
             >
-              <div className="text-primary/50 text-sm font-normal font-poppins tracking-wider">
+              <div className="text-slate-600 text-sm font-normal font-poppins tracking-wider">
                 {lang === "en" ? "MORE ABOUT US" : "TENTANG KAMI"}
               </div>
 

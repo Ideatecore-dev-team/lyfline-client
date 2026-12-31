@@ -52,12 +52,12 @@ const getLocalizedService = (id: string, defaultTitle: string, defaultDesc: stri
     },
     "3": {
       en: {
-        title: "Customized Medical Check-Up (MCU)",
-        desc: "Fast and secure emergency medical transport to preferred healthcare facilities equipped with adequate life-support."
+        title: "Customized Medical Check-Up (MCU) - Individual & Corporate",
+        desc: "We offer customized health screening packages tailored to your personal healthcare needs and/ or corporate budget."
       },
       id: {
-        title: "Customized Medical Check-Up (MCU)",
-        desc: "Layanan transportasi medis darurat yang cepat dan aman ke fasilitas kesehatan pilihan yang dilengkapi dengan peralatan penunjang hidup yang memadai."
+        title: "Medical Check-Up (MCU) Khusus - Individu & Korporat",
+        desc: "Kami menyediakan paket pemeriksaan kesehatan yang disesuaikan dengan kebutuhan kesehatan pribadi Anda dan/atau anggaran perusahaan."
       }
     },
     "4": {
@@ -104,7 +104,7 @@ export const ServicesSection: React.FC = () => {
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
         >
-          <div className="text-primary/50 text-sm font-normal font-poppins tracking-wider">
+          <div className="text-slate-600 text-sm font-normal font-poppins tracking-wider">
             {lang === "en" ? "OUR SERVICES" : "LAYANAN KAMI"}
           </div>
           <div className="inline-flex justify-start items-center gap-3 mt-2">
@@ -138,7 +138,7 @@ export const ServicesSection: React.FC = () => {
                 variants={cardVariants}
                 className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] max-w-96 flex justify-center"
               >
-                <Link href={`/services?service=${service.id}`} className="w-full flex justify-center">
+                <Link href={`/services/${service.slug}`} className="w-full flex justify-center">
                   <ServiceCard
                     icon={service.iconName}
                     title={localized.title}

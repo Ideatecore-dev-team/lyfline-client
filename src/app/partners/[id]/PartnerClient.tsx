@@ -14,9 +14,12 @@ import { type Partner } from "@/data/partnersData";
 import { isVideoUrl } from "@/lib/media";
 import { useLanguage } from "@/context/LanguageContext";
 import { slugify } from "@/lib/utils";
+import { buildPartnerWhatsAppHref } from "@/lib/constants";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 interface PartnerClientProps {
   partner: Partner;
+  initialDoctors?: Doctor[];
 }
 
 const getFlagUrl = (country: string) => {
@@ -43,12 +46,12 @@ const FALLBACK_PARTNER_IMAGES = [
   "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=800&q=80"
 ];
 
-export default function PartnerClient({ partner }: PartnerClientProps) {
+export default function PartnerClient({ partner, initialDoctors }: PartnerClientProps) {
   const { lang } = useLanguage();
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [isMapOpen, setIsMapOpen] = useState(false);
-  const [doctors, setDoctors] = useState<Doctor[]>([]);
-  const [doctorsLoading, setDoctorsLoading] = useState(true);
+  const [doctors, setDoctors] = useState<Doctor[]>(initialDoctors ?? []);
+  const [doctorsLoading, setDoctorsLoading] = useState(initialDoctors === undefined);
   const [showAllDoctors, setShowAllDoctors] = useState(false);
 
   const displayedDoctors = showAllDoctors ? doctors : doctors.slice(0, 8);
@@ -58,8 +61,9 @@ export default function PartnerClient({ partner }: PartnerClientProps) {
     ? partner.descriptionIndonesia
     : partner.description || "";
 
-  // Fetch doctors for this hospital by hospital_id
+  // Fetch doctors for this hospital only when not provided by SSR
   useEffect(() => {
+    if (initialDoctors !== undefined) return;
     let active = true;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setDoctorsLoading(true);
@@ -78,7 +82,7 @@ export default function PartnerClient({ partner }: PartnerClientProps) {
     return () => {
       active = false;
     };
-  }, [partner.id]);
+  }, [partner.id, initialDoctors]);
 
   const partnerImages = useMemo(() => {
     if (partner.images && partner.images.length > 0) {
@@ -224,6 +228,21 @@ export default function PartnerClient({ partner }: PartnerClientProps) {
                   onClick={() => setIsMapOpen(true)}
                 />
               )}
+
+              {/* WhatsApp CTA */}
+              <Link
+                href={buildPartnerWhatsAppHref(partner.name, lang)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full md:w-auto"
+                onClick={() => trackWhatsAppClick("partner_detail", partner.name)}
+              >
+                <Button
+                  variant="primary"
+                  text="WhatsApp LYFLINE"
+                  className="w-full md:w-auto font-poppins text-base font-medium"
+                />
+              </Link>
             </div>
 
             {/* Right Side: Hospital Info & Location Details */}
@@ -261,6 +280,7 @@ export default function PartnerClient({ partner }: PartnerClientProps) {
                           src={flagUrl}
                           alt={lang === "en" ? `${partner.country} flag` : `Bendera ${partner.country}`}
                           fill
+                          sizes="16px"
                           className="object-contain"
                           unoptimized
                         />
@@ -275,40 +295,6 @@ export default function PartnerClient({ partner }: PartnerClientProps) {
                       {partner.location}
                     </span>
                   </div>
-
-                  {/* Phone Item */}
-                  {partner.phone && (
-                    <div className="px-3 py-1.5 bg-primary/10 rounded-[64px] inline-flex justify-center items-center gap-2">
-                      <span
-                        style={{
-                          maskImage: 'url("/icons/Message 18.svg")',
-                          WebkitMaskImage: 'url("/icons/Message 18.svg")',
-                        }}
-                        className="size-4 bg-primary mask-contain mask-no-repeat mask-center shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span className="justify-start text-primary text-sm font-normal font-poppins">
-                        {partner.phone}
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Email Item */}
-                  {partner.email && (
-                    <div className="px-3 py-1.5 bg-primary/10 rounded-[64px] inline-flex justify-center items-center gap-2">
-                      <span
-                        style={{
-                          maskImage: 'url("/icons/Message 36.svg")',
-                          WebkitMaskImage: 'url("/icons/Message 36.svg")',
-                        }}
-                        className="size-4 bg-primary mask-contain mask-no-repeat mask-center shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span className="justify-start text-primary text-sm font-normal font-poppins">
-                        {partner.email}
-                      </span>
-                    </div>
-                  )}
 
                   {/* Address Item */}
                   {partner.address && (

@@ -8,19 +8,21 @@ import { Button } from "@/components/Button";
 import { useLanguage } from "@/context/LanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
 import { WHATSAPP_HREF } from "@/lib/constants";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 export const NavBar: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { lang, toggleLang, t } = useLanguage();
+  const { lang, toggleLang, localizeHref, t } = useLanguage();
   const pathname = usePathname();
 
   const navLinks = [
-    { label: t("nav.home"), href: "/" },
-    { label: t("nav.about"), href: "/about" },
-    { label: t("nav.services"), href: "/services" },
-    { label: t("nav.doctors"), href: "/doctors" },
-    { label: t("nav.partners"), href: "/partners" },
-    { label: t("nav.articles"), href: "/articles" },
+    { label: t("nav.home"), href: localizeHref("/") },
+    { label: t("nav.about"), href: localizeHref("/about") },
+    { label: t("nav.services"), href: localizeHref("/services") },
+    { label: t("nav.doctors"), href: localizeHref("/doctors") },
+    { label: t("nav.partners"), href: localizeHref("/partners") },
+    { label: t("nav.articles"), href: localizeHref("/articles") },
+    { label: t("nav.faq"), href: localizeHref("/faq") },
   ];
 
   return (
@@ -28,7 +30,7 @@ export const NavBar: React.FC = () => {
       <div className="w-full max-w-360 mx-auto px-6 md:px-12 py-4 flex justify-between items-center bg-white">
 
         {/* LOGO (matching Figma dimensions and classes) */}
-        <Link href="/" className="w-40 h-12 relative overflow-hidden block">
+        <Link href={localizeHref("/")} className="w-40 h-12 relative overflow-hidden block">
           <Image
             src="/logoBlack.webp"
             alt="LYFLINE Logo"
@@ -65,6 +67,7 @@ export const NavBar: React.FC = () => {
                   src={lang === "en" ? "/Flags/GB-UKM - United Kingdom.svg" : "/Flags/ID - Indonesia.svg"}
                   alt={lang === "en" ? "English" : "Bahasa Indonesia"}
                   fill
+                  sizes="16px"
                   unoptimized
                   className="object-contain"
                 />
@@ -75,7 +78,7 @@ export const NavBar: React.FC = () => {
 
         {/* DESKTOP CTA (matching Figma styles via Button component) */}
         <div className="hidden lg:flex items-center">
-          <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+          <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick("navbar_desktop", "appointment")}>
             <Button
               variant="primary"
               text={t("nav.appointment")}
@@ -134,7 +137,7 @@ export const NavBar: React.FC = () => {
             >
               {/* Header with Logo and Close Button */}
               <div className="flex justify-between items-center pb-6 border-b border-primary/10 mb-6">
-                <Link href="/" className="w-32 h-10 relative overflow-hidden block" onClick={() => setIsMobileMenuOpen(false)}>
+                <Link href={localizeHref("/")} className="w-32 h-10 relative overflow-hidden block" onClick={() => setIsMobileMenuOpen(false)}>
                   <Image
                     src="/logoBlack.webp"
                     alt="LYFLINE Logo"
@@ -188,6 +191,7 @@ export const NavBar: React.FC = () => {
                         src={lang === "en" ? "/Flags/GB-UKM - United Kingdom.svg" : "/Flags/ID - Indonesia.svg"}
                         alt="Language"
                         fill
+                        sizes="20px"
                         unoptimized
                         className="object-cover"
                       />
@@ -203,7 +207,10 @@ export const NavBar: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={() => {
+                    trackWhatsAppClick("navbar_mobile", "appointment");
+                    setIsMobileMenuOpen(false);
+                  }}
                 >
                   <Button
                     variant="primary"

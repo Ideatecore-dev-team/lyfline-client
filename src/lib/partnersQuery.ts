@@ -1,6 +1,6 @@
 import { supabase } from "@/lib/supabase";
 import { type Partner } from "@/data/partnersData";
-import { slugify } from "@/lib/utils";
+import { slugify, normalizeBrandCasing, escapeIlike } from "@/lib/utils";
 
 export interface DbPartner {
   id: string;
@@ -19,17 +19,33 @@ export interface DbPartner {
   updated_at: string;
 }
 
+/**
+ * Build a deduplicated "City, Country" location string.
+ * If the city is empty or duplicates the country (case-insensitive), the
+ * country alone is shown — e.g. "Singapore, Singapore" -> "Singapore",
+ * "Kuala Lumpur, Malaysia" -> "Kuala Lumpur, Malaysia".
+ */
+export function buildLocation(city: string | undefined, country: string | undefined): string {
+  const trimmedCity = (city || "").trim();
+  const trimmedCountry = (country || "").trim();
+  if (!trimmedCity) return trimmedCountry;
+  const normalizedCity = trimmedCity.toLowerCase();
+  const normalizedCountry = trimmedCountry.toLowerCase();
+  if (normalizedCity === normalizedCountry) return trimmedCountry;
+  return `${trimmedCity}, ${trimmedCountry}`;
+}
+
 export function mapDbPartnerToPartner(dbPartner: DbPartner): Partner {
   return {
     id: dbPartner.id,
     name: dbPartner.hospital_name,
-    location: `${dbPartner.city}, ${dbPartner.country}`,
+    location: buildLocation(dbPartner.city, dbPartner.country),
     country: dbPartner.country,
     phone: dbPartner.contact || "",
     email: dbPartner.email || "",
     address: dbPartner.address,
-    description: dbPartner.description || "",
-    descriptionIndonesia: dbPartner.description_indonesia || "",
+    description: normalizeBrandCasing(dbPartner.description || ""),
+    descriptionIndonesia: normalizeBrandCasing(dbPartner.description_indonesia || ""),
     mapsUrl: dbPartner.google_maps_link || "",
     logoUrl: dbPartner.hospital_logo || undefined,
     images: dbPartner.hospital_images || [],
@@ -39,6 +55,10 @@ export function mapDbPartnerToPartner(dbPartner: DbPartner): Partner {
 let partnerSlugCache: Promise<Map<string, string>> | null = null;
 let lastPartnerCacheTime = 0;
 const CACHE_TTL = 60 * 1000;
+
+export function clearPartnerSlugCache() {
+  partnerSlugCache = null;
+}
 
 export function getPartnerSlugMap(): Promise<Map<string, string>> {
   const now = Date.now();
@@ -125,7 +145,7 @@ export async function resolvePartnerByIdOrSlug(idOrSlug: string): Promise<DbPart
     .order("created_at", { ascending: true });
 
   for (const word of words) {
-    dbQuery = dbQuery.ilike("hospital_name", `%${word}%`);
+    dbQuery = dbQuery.ilike("hospital_name", `%${escapeIlike(word)}%`);
   }
 
   const { data: partners } = await dbQuery;

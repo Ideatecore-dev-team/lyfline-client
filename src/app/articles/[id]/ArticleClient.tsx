@@ -10,6 +10,7 @@ import DOMPurify from "dompurify";
 import { slugify } from "@/lib/utils";
 import { isVideoUrl } from "@/lib/media";
 import { useLanguage } from "@/context/LanguageContext";
+import { formatDate } from "@/lib/articlesQuery";
 
 interface ArticleClientProps {
   article: Article;
@@ -18,6 +19,7 @@ interface ArticleClientProps {
 
 export default function ArticleClient({ article, otherArticles }: ArticleClientProps) {
   const { lang } = useLanguage();
+  const displayDate = article.rawDate ? formatDate(article.rawDate, lang) : article.date;
 
   // Select content based on language — no translation API needed
   const isIndonesian = lang === "id";
@@ -80,7 +82,7 @@ export default function ArticleClient({ article, otherArticles }: ArticleClientP
                   className="size-4 bg-primary mask-contain mask-no-repeat mask-center shrink-0"
                   aria-hidden="true"
                 />
-                <span className="justify-start text-primary text-sm font-normal font-poppins">{article.date}</span>
+                <span className="justify-start text-primary text-sm font-normal font-poppins">{displayDate}</span>
               </div>
 
               {/* Category Badge(s) */}
@@ -145,7 +147,7 @@ export default function ArticleClient({ article, otherArticles }: ArticleClientP
                   </>
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-linear-to-br from-red-500/10 to-blue-500/10">
-                    <span className="text-slate-400 font-poppins text-sm md:text-base">Lyfline Healthcare</span>
+                    <span className="text-slate-400 font-poppins text-sm md:text-base">LYFLINE Healthcare</span>
                   </div>
                 )}
               </div>

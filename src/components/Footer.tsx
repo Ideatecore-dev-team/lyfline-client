@@ -7,9 +7,10 @@ import { useLanguage } from "@/context/LanguageContext";
 import { IconButton } from "@/components/IconButton";
 import { FloatingToolbar } from "./FloatingToolbar";
 import { WHATSAPP_HREF } from "@/lib/constants";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 export const Footer: React.FC = () => {
-  const { t } = useLanguage();
+  const { localizeHref, t } = useLanguage();
 
   return (
     <footer
@@ -46,6 +47,7 @@ export const Footer: React.FC = () => {
                   href={WHATSAPP_HREF}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick("footer", "phone")}
                   className="inline-flex justify-center items-center gap-2.5 text-white text-base font-medium font-poppins hover:opacity-80 transition-all duration-300 cursor-pointer"
                 >
                   <span
@@ -88,25 +90,25 @@ export const Footer: React.FC = () => {
               <div className="text-white/70 text-sm font-normal font-poppins">MENU</div>
               <div className="self-stretch flex flex-col justify-start items-start gap-3">
                 <Link
-                  href="/"
+                  href={localizeHref("/")}
                   className="w-28 h-8 py-1 inline-flex justify-start items-center text-white text-base font-medium font-poppins hover:opacity-80 hover:pl-2 transition-all duration-300"
                 >
                   {t("nav.home")}
                 </Link>
                 <Link
-                  href="/about"
+                  href={localizeHref("/about")}
                   className="w-28 h-8 py-1 inline-flex justify-start items-center text-white text-base font-medium font-poppins hover:opacity-80 hover:pl-2 transition-all duration-300"
                 >
                   {t("nav.about")}
                 </Link>
                 <Link
-                  href="/services"
+                  href={localizeHref("/services")}
                   className="w-28 h-8 py-1 inline-flex justify-start items-center text-white text-base font-medium font-poppins hover:opacity-80 hover:pl-2 transition-all duration-300"
                 >
                   {t("nav.services")}
                 </Link>
                 <Link
-                  href="/#doctors"
+                  href={localizeHref("/doctors")}
                   className="w-28 h-8 py-1 inline-flex justify-start items-center text-white text-base font-medium font-poppins hover:opacity-80 hover:pl-2 transition-all duration-300"
                 >
                   {t("nav.doctors")}
@@ -118,16 +120,22 @@ export const Footer: React.FC = () => {
               <div className="opacity-0 text-white/70 text-sm font-normal font-poppins select-none">MENUS</div>
               <div className="self-stretch flex flex-col justify-start items-start gap-3">
                 <Link
-                  href="/partners"
+                  href={localizeHref("/partners")}
                   className="w-28 h-8 py-1 inline-flex justify-start items-center text-white text-base font-medium font-poppins hover:opacity-80 hover:pl-2 transition-all duration-300"
                 >
                   {t("nav.partners")}
                 </Link>
                 <Link
-                  href="/articles"
+                  href={localizeHref("/articles")}
                   className="w-28 h-8 py-1 inline-flex justify-start items-center text-white text-base font-medium font-poppins hover:opacity-80 hover:pl-2 transition-all duration-300"
                 >
                   {t("nav.articles")}
+                </Link>
+                <Link
+                  href={localizeHref("/faq")}
+                  className="w-28 h-8 py-1 inline-flex justify-start items-center text-white text-base font-medium font-poppins hover:opacity-80 hover:pl-2 transition-all duration-300"
+                >
+                  {t("nav.faq")}
                 </Link>
                 {/* <Link
                   href="#footer"
@@ -152,7 +160,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   aria-label="Instagram"
                 >
-                  <IconButton variant="primary-outline" icon="Instagram" />
+                  <IconButton variant="primary-outline" icon="Instagram" aria-label="Instagram" />
                 </a>
 
                 {/* Threads (using public/icons) */}
@@ -162,7 +170,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   aria-label="Threads"
                 >
-                  <IconButton variant="primary-outline" icon="Threats" />
+                  <IconButton variant="primary-outline" icon="Threats" aria-label="Threads" />
                 </a>
 
                 {/* Tiktok (using public/icons) */}
@@ -172,7 +180,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   aria-label="Tiktok"
                 >
-                  <IconButton variant="primary-outline" icon="tiktok" />
+                  <IconButton variant="primary-outline" icon="tiktok" aria-label="TikTok" />
                 </a>
 
                 {/* YouTube (using public/icons) */}
@@ -182,7 +190,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   aria-label="YouTube"
                 >
-                  <IconButton variant="primary-outline" icon="youtube" />
+                  <IconButton variant="primary-outline" icon="youtube" aria-label="YouTube" />
                 </a>
 
               </div>
@@ -198,7 +206,7 @@ export const Footer: React.FC = () => {
       {/* Decorative Brand Watermark */}
       <Image
         src="/icons/assets/lyflineHeart.svg"
-        alt="Lyfline Heart Logo"
+        alt="LYFLINE Heart Logo"
         width={120}
         height={120}
         className="absolute bottom-0 right-0 size-20 md:size-[120px] pointer-events-none select-none opacity-100"

@@ -1,7 +1,62 @@
 import { supabase } from "@/lib/supabase";
 import { type Doctor } from "@/data/doctorsData";
-import { slugify } from "@/lib/utils";
-import { getPartnerSlugMap } from "@/lib/partnersQuery";
+import { slugify, normalizeBrandCasing, escapeIlike } from "@/lib/utils";
+import { getPartnerSlugMap, buildLocation } from "@/lib/partnersQuery";
+
+/**
+ * Normalize common specialty typo variants to their correct spelling.
+ * Handles cases like "Otrhopedic"/"Orotopedic" -> "Orthopedic" as whole-word
+ * (case-insensitive) replacements, so "Otrhopedic Surgeon" becomes
+ * "Orthopedic Surgeon".
+ */
+const SPECIALTY_TYPO_REPLACEMENTS: Array<{ pattern: RegExp; replacement: string }> = [
+  { pattern: /\botrhopedic\b/gi, replacement: "Orthopedic" },
+  { pattern: /\borotopic\b/gi, replacement: "Orthopedic" },
+  { pattern: /\borotopedic\b/gi, replacement: "Orthopedic" },
+  { pattern: /\borhopedic\b/gi, replacement: "Orthopedic" },
+  { pattern: /\borthopaedic\b/gi, replacement: "Orthopedic" },
+];
+
+/** Apply whole-word typo corrections to a specialty string. */
+export function normalizeSpecialtyTypos(specialty: string): string {
+  let result = specialty;
+  for (const { pattern, replacement } of SPECIALTY_TYPO_REPLACEMENTS) {
+    result = result.replace(pattern, replacement);
+  }
+  return result;
+}
+
+/**
+ * Split a specialty string on commas while keeping multi-word values intact.
+ * The classic bug: "Ear, Nose & Throat (ENT)".split(",") yields
+ * ["Ear", " Nose & Throat (ENT)"], truncating to "Ear". We rejoin any value
+ * that itself contains a comma so compound specialties survive.
+ */
+export function splitSpecialty(value: string): string[] {
+  if (!value) return [];
+  const trimmed = value.trim();
+  if (!trimmed) return [];
+
+  const parts = trimmed.split(",").map((p) => p.trim()).filter(Boolean);
+  if (parts.length <= 1) return parts;
+
+  // Rejoin parts that were themselves split by a comma inside the specialty,
+  // e.g. "Ear, Nose & Throat (ENT)" should stay as one specialty. We detect
+  // this by checking for known compound markers or by re-joining if the original
+  // contained a comma within a single token that looks like a compound.
+  const isCompound =
+    parts.join(",").toLowerCase().includes("nose & throat") ||
+    parts.join(",").toLowerCase().includes("ear, nose") ||
+    parts.join(",").toLowerCase().includes("eye, ear, nose") ||
+    parts.some((p) => /\(ENT\)|\(ENT\)\/ORL|\/orl/i.test(p));
+
+  if (isCompound) {
+    // The whole string was really a single specialty split by commas.
+    return [trimmed];
+  }
+
+  return parts;
+}
 
 export interface DbDoctor {
   id: string;
@@ -53,16 +108,20 @@ export function mapDbDoctorToDoctor(dbDoctor: DbDoctor, fileList?: { name: strin
     hospital_id: dbDoctor.hospital_id,
     name: dbDoctor.doctor_name,
     title: dbDoctor.doctor_title,
-    specialty: dbDoctor.doctor_specialty || [],
+    specialty: (dbDoctor.doctor_specialty || [])
+      .map(splitSpecialty)
+      .flat()
+      .map(normalizeSpecialtyTypos),
     qualification: dbDoctor.doctor_qualification || [],
     language: dbDoctor.doctor_language || [],
     hospital: partnerObj?.hospital_name ?? undefined,
     region: partnerObj?.country ?? undefined,
     city: partnerObj?.city ?? undefined,
     address: partnerObj?.address ?? undefined,
+    location: buildLocation(partnerObj?.city, partnerObj?.country),
     imageUrl,
-    description: dbDoctor.description || "",
-    descriptionIndonesia: dbDoctor.description_indonesia || "",
+    description: normalizeBrandCasing(dbDoctor.description || ""),
+    descriptionIndonesia: normalizeBrandCasing(dbDoctor.description_indonesia || ""),
     type: dbDoctor.type || "new",
   };
 }
@@ -100,6 +159,10 @@ export function getSearchTerms(query: string): string[] {
 let doctorSlugCache: Promise<Map<string, string>> | null = null;
 let lastDoctorCacheTime = 0;
 const CACHE_TTL = 60 * 1000;
+
+export function clearDoctorSlugCache() {
+  doctorSlugCache = null;
+}
 
 export function getDoctorSlugMap(): Promise<Map<string, string>> {
   const now = Date.now();
@@ -195,7 +258,7 @@ export async function resolveDoctorByIdOrSlug(idOrSlug: string): Promise<DbDocto
     .order("created_at", { ascending: true });
 
   for (const word of words) {
-    dbQuery = dbQuery.ilike("doctor_name", `%${word}%`);
+    dbQuery = dbQuery.ilike("doctor_name", `%${escapeIlike(word)}%`);
   }
 
   const { data: doctors } = await dbQuery;
@@ -422,7 +485,7 @@ export async function queryDoctors(
     if (cleanSearch) {
       const searchTerms = getSearchTerms(cleanSearch);
       const conditions = searchTerms.map(
-        (term) => `doctor_name.ilike.%${term}%,doctor_title.ilike.%${term}%`
+        (term) => `doctor_name.ilike.%${escapeIlike(term)}%,doctor_title.ilike.%${escapeIlike(term)}%`
       );
       query = query.or(conditions.join(","));
     }

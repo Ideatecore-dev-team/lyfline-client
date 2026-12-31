@@ -8,6 +8,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { Button } from "@/components/Button";
 import { fetchPromoData } from "@/api/promo";
 import { WHATSAPP_HREF } from "@/lib/constants";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 export const HeroSection: React.FC = () => {
   const { lang } = useLanguage();
@@ -31,12 +32,16 @@ export const HeroSection: React.FC = () => {
   return (
     <section className="relative w-full overflow-hidden bg-[#0C3D49]">
       {/* Background Image layer */}
-      <div
-        className="absolute inset-0 bg-cover bg-center z-0"
-        style={{
-          backgroundImage: `url('/background-images/bg-hero-1.webp')`
-        }}
-      />
+      <picture className="absolute inset-0 z-0 pointer-events-none">
+        <source media="(max-width: 768px)" srcSet="/background-images/bg-hero-1-mobile.webp" type="image/webp" />
+        <img
+          src="/background-images/bg-hero-1.webp"
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          className="w-full h-full object-cover object-center"
+        />
+      </picture>
       {/* Brand blue tint overlay for contrast and layout legibility */}
       <div className="absolute inset-0 backdrop-blur-[2px] z-0" style={{ backgroundColor: "#345E98CC" }} />
 
@@ -83,7 +88,7 @@ export const HeroSection: React.FC = () => {
 
           {/* Action Buttons */}
           <div className="self-stretch flex flex-row flex-wrap justify-start items-center gap-3">
-            <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+            <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick("hero", "consult_now")}>
               <Button
                 variant="primary"
                 text={lang === "en" ? "Consult Now" : "Konsultasi Sekarang"}

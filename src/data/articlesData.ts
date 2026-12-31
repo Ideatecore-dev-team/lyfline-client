@@ -21,6 +21,8 @@ export interface Article {
   title: string;
   titleIndonesia?: string;
   date: string;
+  /** Raw ISO date string from the DB (created_at), used for locale-aware formatting. */
+  rawDate?: string;
   category: string;
   categories?: string[];
   categoryVariant: BadgeVariant;
